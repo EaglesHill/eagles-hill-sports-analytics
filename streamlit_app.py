@@ -362,7 +362,8 @@ for column, (label, value, maximum, unit) in zip(
             gauge={
                 "axis": {
                     "range": [0, maximum],
-                    "tickcolor": "#A9C7DF"
+                    "tickcolor": "#A9C7DF",
+                    "tickfont": {"color": "#FFFFFF"}
                 },
                 "bar": {"color": "#FFCB05"},
                 "bgcolor": "#10243A",
@@ -379,7 +380,7 @@ for column, (label, value, maximum, unit) in zip(
         gauge.update_layout(
             height=250,
             paper_bgcolor="rgba(0,0,0,0)",
-            font_color="white",
+            font_color="#FFFFFF",
             margin=dict(l=20, r=20, t=45, b=10)
         )
 
@@ -387,7 +388,7 @@ for column, (label, value, maximum, unit) in zip(
 
 
 # --------------------------------------------------
-# STATISTICAL BREAKDOWN
+# STATISTICAL BREAKDOWN - UPDATED CHART
 # --------------------------------------------------
 
 section("STATISTICAL BREAKDOWN")
@@ -408,28 +409,131 @@ bar_chart.add_trace(go.Bar(
     ),
     text=chart_data["Average"],
     textposition="outside",
-    textfont=dict(color="white", size=15)
+    textfont=dict(color="#FFFFFF", size=15)
 ))
 
+# Force Plotly's dark template and explicit white text settings.
+
 bar_chart.update_layout(
-    title={
-        "text": "PLAYER STATISTICAL PROFILE",
-        "font": {"color": "#00D9FF", "size": 20}
-    },
-    xaxis=dict(title="Performance Category", color="white"),
-    yaxis=dict(
-        title="Average Per Game",
-        color="white",
-        gridcolor="rgba(255,255,255,0.12)"
+    template="plotly_dark",
+
+    title=dict(
+        text="PLAYER STATISTICAL PROFILE",
+        font=dict(
+            family="Arial",
+            size=22,
+            color="#FFFFFF"
+        ),
+        x=0.5,
+        xanchor="center"
     ),
-    paper_bgcolor="rgba(0,0,0,0)",
-    plot_bgcolor="rgba(8,20,36,0.8)",
-    font=dict(color="white"),
-    height=420,
-    margin=dict(l=30, r=30, t=70, b=50)
+
+    xaxis=dict(
+        title=dict(
+            text="Performance Category",
+            font=dict(
+                family="Arial",
+                size=16,
+                color="#FFFFFF"
+            )
+        ),
+        tickmode="array",
+        tickvals=["Points", "Rebounds", "Assists"],
+        ticktext=[
+            "<b>Points</b>",
+            "<b>Rebounds</b>",
+            "<b>Assists</b>"
+        ],
+        tickfont=dict(
+            family="Arial",
+            size=16,
+            color="#FFFFFF"
+        ),
+        tickcolor="#FFFFFF",
+        linecolor="#FFFFFF",
+        showticklabels=True,
+        showline=True,
+        automargin=True
+    ),
+
+    yaxis=dict(
+        title=dict(
+            text="Average Per Game",
+            font=dict(
+                family="Arial",
+                size=16,
+                color="#FFFFFF"
+            )
+        ),
+        tickfont=dict(
+            family="Arial",
+            size=14,
+            color="#FFFFFF"
+        ),
+        tickcolor="#FFFFFF",
+        linecolor="#FFFFFF",
+        gridcolor="rgba(255,255,255,0.20)",
+        zerolinecolor="rgba(255,255,255,0.35)",
+        showticklabels=True,
+        showline=True
+    ),
+
+    paper_bgcolor="#091525",
+    plot_bgcolor="#10243A",
+
+    font=dict(
+        family="Arial",
+        color="#FFFFFF",
+        size=15
+    ),
+
+    height=440,
+
+    margin=dict(
+        l=65,
+        r=35,
+        t=85,
+        b=85
+    ),
+
+    hoverlabel=dict(
+        bgcolor="#091525",
+        font=dict(
+            color="#FFFFFF",
+            family="Arial",
+            size=14
+        )
+    )
 )
 
-st.plotly_chart(bar_chart, width="stretch")
+# Explicitly set the chart title and axis titles again.
+# This ensures the final layout uses the requested colors.
+
+bar_chart.update_xaxes(
+    title_font=dict(color="#FFFFFF", size=16),
+    tickfont=dict(color="#FFFFFF", size=16),
+    tickcolor="#FFFFFF",
+    linecolor="#FFFFFF"
+)
+
+bar_chart.update_yaxes(
+    title_font=dict(color="#FFFFFF", size=16),
+    tickfont=dict(color="#FFFFFF", size=14),
+    tickcolor="#FFFFFF",
+    linecolor="#FFFFFF",
+    gridcolor="rgba(255,255,255,0.20)"
+)
+
+bar_chart.update_layout(
+    title_font=dict(color="#FFFFFF", size=22),
+    font=dict(color="#FFFFFF")
+)
+
+st.plotly_chart(
+    bar_chart,
+    width="stretch",
+    config={"displayModeBar": False}
+)
 
 st.caption(
     "Points, rebounds, and assists use different statistical units."
@@ -473,13 +577,17 @@ radar_chart.update_layout(
         radialaxis=dict(
             visible=True,
             range=[0, 100],
-            color="#A9C7DF",
+            tickfont=dict(color="#FFFFFF"),
+            color="#FFFFFF",
             gridcolor="rgba(0,217,255,0.25)"
         ),
-        angularaxis=dict(color="white")
+        angularaxis=dict(
+            color="#FFFFFF",
+            tickfont=dict(color="#FFFFFF")
+        )
     ),
     paper_bgcolor="rgba(0,0,0,0)",
-    font=dict(color="white"),
+    font=dict(color="#FFFFFF"),
     height=450,
     showlegend=False
 )
