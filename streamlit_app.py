@@ -265,7 +265,7 @@ profile_col, info_col = st.columns([1, 2])
 with profile_col:
     st.image(
         "https://images.sidearmdev.com/convert?type=webp&url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fmgoblue.com%2Fimages%2F2026%2F3%2F5%2FUSATSI_28264028.jpg",
-        use_container_width=True
+        width="stretch"
     )
     st.caption("Trey McKenney | Michigan Wolverines")
 
@@ -383,7 +383,7 @@ for column, (label, value, maximum, unit) in zip(
             margin=dict(l=20, r=20, t=45, b=10)
         )
 
-        st.plotly_chart(gauge, use_container_width=True)
+        st.plotly_chart(gauge, width="stretch")
 
 
 # --------------------------------------------------
@@ -429,7 +429,7 @@ bar_chart.update_layout(
     margin=dict(l=30, r=30, t=70, b=50)
 )
 
-st.plotly_chart(bar_chart, use_container_width=True)
+st.plotly_chart(bar_chart, width="stretch")
 
 st.caption(
     "Points, rebounds, and assists use different statistical units."
@@ -484,7 +484,7 @@ radar_chart.update_layout(
     showlegend=False
 )
 
-st.plotly_chart(radar_chart, use_container_width=True)
+st.plotly_chart(radar_chart, width="stretch")
 
 st.caption(
     "Radar values are scaled to category-specific display ranges. "
