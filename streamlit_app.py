@@ -5,7 +5,7 @@ import pandas as pd
 import html
 
 st.set_page_config(
-    page_title="Eagles Hill | Sports Intelligence",
+    page_title="Eagles Hill Sports Analytics and Broadcasting | Hosea Hill",
     page_icon="🏀",
     layout="wide"
 )
