@@ -4,12 +4,13 @@ import plotly.graph_objects as go
 import plotly.express as px
 import pandas as pd
 
-# --------------------------------------------------
-# PAGE SETTINGS
-# --------------------------------------------------
+# ==================================================
+# EAGLES HILL SPORTS ANALYTICS
+# FUTURISTIC PLAYER DASHBOARD
+# ==================================================
 
 st.set_page_config(
-    page_title="Eagles Hill | Sports Analytics",
+    page_title="EAGLES HILL | PLAYER ANALYTICS",
     page_icon="🏀",
     layout="wide"
 )
@@ -18,89 +19,200 @@ st.set_page_config(
 # COLORS
 # --------------------------------------------------
 
-NAVY = "#06152E"
+NAVY = "#050B1D"
+PANEL = "#0B1730"
 MAIZE = "#FFCB05"
-CYAN = "#35C6E8"
-WHITE = "#FFFFFF"
-GRAY = "#AAB7C8"
+CYAN = "#00D9FF"
+WHITE = "#F4F7FF"
+MUTED = "#8DA4C4"
+GRID = "#203653"
+
+# --------------------------------------------------
+# PLAYER DATA
+# --------------------------------------------------
+
+PLAYER = "TREY McKENNEY"
+TEAM = "MICHIGAN WOLVERINES"
+SEASON = "2026–27"
+
+GAMES = 11
+UPDATED = "DECEMBER 9, 2026"
+
+PPG = 17.2
+RPG = 3.5
+APG = 2.5
+FG = 42.0
+THREE_PT = 38.2
+FT = 80.6
+
+# --------------------------------------------------
+# FUTURISTIC DESIGN
+# --------------------------------------------------
 
 st.markdown("""
 <style>
+
 .stApp {
-    background-color: #06152E;
-    color: white;
+    background:
+        radial-gradient(circle at 50% 0%,
+        #14294A 0%, #050B1D 55%, #020611 100%);
+    color: #F4F7FF;
 }
+
+.block-container {
+    max-width: 1450px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
 h1, h2, h3 {
     color: #FFCB05 !important;
+    letter-spacing: 1.5px;
 }
-[data-testid="stMetricValue"] {
-    color: #FFCB05;
+
+p, label, li {
+    color: #F4F7FF;
 }
+
+[data-testid="stMetric"] {
+    background: linear-gradient(
+        145deg, #102442, #071326
+    );
+    border: 1px solid #00D9FF;
+    border-radius: 12px;
+    padding: 18px 15px;
+    box-shadow: 0 0 14px rgba(0,217,255,0.12);
+}
+
 [data-testid="stMetricLabel"] {
-    color: white;
+    color: #00D9FF !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 1px;
 }
-.block-container {
-    padding-top: 2rem;
+
+[data-testid="stMetricValue"] {
+    color: #FFCB05 !important;
+    font-weight: 800;
 }
+
+hr {
+    border-color: #00D9FF;
+    opacity: 0.5;
+}
+
+.stButton button {
+    background: linear-gradient(90deg,#FFCB05,#E5A900);
+    color: #050B1D;
+    font-weight: 800;
+    border: none;
+    border-radius: 8px;
+}
+
+[data-testid="stAlert"] {
+    background: #102442;
+    border: 1px solid #00D9FF;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
 # --------------------------------------------------
-# PLAYER INFORMATION
+# TOP BANNER
 # --------------------------------------------------
 
-player_name = "Trey McKenney"
-team = "Michigan Wolverines"
-season = "2026–27"
-games_played = 11
-last_updated = "December 9, 2026"
+st.markdown("""
+<div style="
+    background:linear-gradient(110deg,#09162E,#102C50,#071326);
+    border:1px solid #00D9FF;
+    border-radius:16px;
+    padding:28px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,217,255,.18);
+">
+    <div style="
+        color:#00D9FF;
+        font-size:13px;
+        letter-spacing:5px;
+        font-weight:bold;">
+        EAGLES HILL PRESENTS
+    </div>
+    <h1 style="
+        color:#FFCB05;
+        font-size:36px;
+        margin:12px 0;">
+        SPORTS ANALYTICS
+    </h1>
+    <div style="
+        color:#FFFFFF;
+        font-size:15px;
+        letter-spacing:3px;">
+        TURNING BASKETBALL DATA INTO STORIES
+    </div>
+    <div style="
+        color:#00D9FF;
+        font-size:12px;
+        margin-top:18px;
+        letter-spacing:3px;">
+        ANALYZE. UNDERSTAND. TEACH. COMMUNICATE.
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
-ppg = 17.2
-rpg = 3.5
-fg_percentage = 42.0
-three_percentage = 38.2
-
-# --------------------------------------------------
-# HEADER
-# --------------------------------------------------
-
-st.title("🏀 EAGLES HILL SPORTS ANALYTICS")
-st.subheader("Turning Basketball Data Into Stories")
-
-st.markdown(
-    "**ANALYZE. UNDERSTAND. TEACH. COMMUNICATE.**"
-)
-
-st.divider()
+st.write("")
 
 # --------------------------------------------------
 # PLAYER SPOTLIGHT
 # --------------------------------------------------
 
-st.header("PLAYER SPOTLIGHT")
+st.markdown("""
+<div style="
+    border-left:5px solid #FFCB05;
+    padding:10px 18px;
+    background:rgba(0,217,255,.05);
+">
+    <div style="color:#00D9FF;letter-spacing:3px;font-size:12px;">
+        PLAYER SPOTLIGHT // 001
+    </div>
+    <div style="color:#FFCB05;font-size:30px;font-weight:900;">
+        TREY McKENNEY
+    </div>
+    <div style="color:#FFFFFF;letter-spacing:2px;">
+        MICHIGAN WOLVERINES | 2026–27
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
-st.title(player_name)
-st.markdown(f"**{team} | {season} Season**")
+st.write("")
 
-st.caption(
-    f"Games tracked: {games_played} | "
-    f"Last updated: {last_updated}"
-)
+a, b, c = st.columns(3)
+
+with a:
+    st.metric("GAMES TRACKED", GAMES)
+
+with b:
+    st.metric("SCORING AVERAGE", f"{PPG:.1f} PPG")
+
+with c:
+    st.metric("LAST UPDATED", "DEC 9, 2026")
 
 st.divider()
 
 # --------------------------------------------------
-# PLAYER STATISTICS
+# CORE PLAYER STATISTICS
 # --------------------------------------------------
 
-st.header("PLAYER STATISTICS")
+st.header("01 // PLAYER PERFORMANCE")
 
-col1, col2, col3, col4 = st.columns(4)
+c1, c2, c3 = st.columns(3)
+c4, c5, c6 = st.columns(3)
 
-col1.metric("POINTS PER GAME", f"{ppg:.1f}")
-col2.metric("REBOUNDS PER GAME", f"{rpg:.1f}")
-col3.metric("FIELD GOAL %", f"{fg_percentage:.1f}%")
-col4.metric("THREE-POINT %", f"{three_percentage:.1f}%")
+c1.metric("POINTS PER GAME", f"{PPG:.1f}")
+c2.metric("REBOUNDS PER GAME", f"{RPG:.1f}")
+c3.metric("ASSISTS PER GAME", f"{APG:.1f}")
+
+c4.metric("FIELD GOAL %", f"{FG:.1f}%")
+c5.metric("THREE-POINT %", f"{THREE_PT:.1f}%")
+c6.metric("FREE THROW %", f"{FT:.1f}%")
 
 st.divider()
 
@@ -108,169 +220,170 @@ st.divider()
 # OFFENSIVE PRODUCTION
 # --------------------------------------------------
 
-st.header("OFFENSIVE PRODUCTION")
+st.header("02 // OFFENSIVE PRODUCTION")
 
 production = pd.DataFrame({
-    "Category": ["Points Per Game", "Rebounds Per Game"],
-    "Average": [ppg, rpg]
+    "Category": ["Points", "Rebounds", "Assists"],
+    "Average": [PPG, RPG, APG]
 })
 
-fig_production = px.bar(
+fig = px.bar(
     production,
     x="Category",
     y="Average",
     color="Category",
     text="Average",
-    color_discrete_sequence=[MAIZE, CYAN]
+    color_discrete_sequence=[MAIZE, CYAN, "#688BFF"]
 )
 
-fig_production.update_layout(
-    paper_bgcolor=NAVY,
-    plot_bgcolor=NAVY,
-    font_color=WHITE,
-    showlegend=False,
-    yaxis_title="Per Game Average",
-    xaxis_title="",
-    yaxis=dict(gridcolor="#263B57")
-)
-
-fig_production.update_traces(
+fig.update_traces(
     texttemplate="%{text:.1f}",
-    textposition="outside"
+    textposition="outside",
+    marker_line_width=0
 )
 
-st.plotly_chart(fig_production, use_container_width=True)
+fig.update_layout(
+    template="plotly_dark",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
+    font=dict(color=WHITE, size=13),
+    showlegend=False,
+    yaxis_title="PER GAME AVERAGE",
+    xaxis_title="",
+    yaxis=dict(gridcolor=GRID),
+    margin=dict(l=20,r=20,t=30,b=20)
+)
+
+st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
 
 # --------------------------------------------------
-# SHOOTING PERFORMANCE
+# SHOOTING ANALYTICS
 # --------------------------------------------------
 
-st.header("SHOOTING PERFORMANCE")
+st.header("03 // SHOOTING ANALYTICS")
 
 shooting = pd.DataFrame({
-    "Shooting Category": [
-        "Field Goal %",
-        "Three-Point %"
-    ],
-    "Percentage": [
-        fg_percentage,
-        three_percentage
-    ]
+    "Category": ["Field Goal", "Three-Point", "Free Throw"],
+    "Percentage": [FG, THREE_PT, FT]
 })
 
-fig_shooting = px.bar(
+fig2 = px.bar(
     shooting,
-    x="Shooting Category",
+    x="Category",
     y="Percentage",
-    color="Shooting Category",
+    color="Category",
     text="Percentage",
-    color_discrete_sequence=[MAIZE, CYAN]
+    color_discrete_sequence=[MAIZE, CYAN, "#688BFF"]
 )
 
-fig_shooting.update_layout(
-    paper_bgcolor=NAVY,
-    plot_bgcolor=NAVY,
-    font_color=WHITE,
-    showlegend=False,
-    yaxis_title="Shooting Percentage",
-    xaxis_title="",
-    yaxis=dict(
-        range=[0, 100],
-        gridcolor="#263B57"
-    )
-)
-
-fig_shooting.update_traces(
+fig2.update_traces(
     texttemplate="%{text:.1f}%",
     textposition="outside"
 )
 
-st.plotly_chart(fig_shooting, use_container_width=True)
+fig2.update_layout(
+    template="plotly_dark",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
+    font=dict(color=WHITE),
+    showlegend=False,
+    yaxis=dict(range=[0,110], gridcolor=GRID),
+    yaxis_title="SHOOTING PERCENTAGE",
+    xaxis_title="",
+    margin=dict(l=20,r=20,t=30,b=20)
+)
+
+st.plotly_chart(fig2, use_container_width=True)
 
 st.divider()
 
 # --------------------------------------------------
-# PLAYER RADAR CHART
+# PLAYER RADAR
 # --------------------------------------------------
 
-st.header("PLAYER PERFORMANCE RADAR")
+st.header("04 // PLAYER PERFORMANCE RADAR")
 
 st.write(
-    "A visual comparison of Trey's production against "
-    "reference targets. These targets are illustrative, "
-    "not league averages."
+    "A normalized comparison of Trey's performance "
+    "against illustrative reference targets."
 )
 
 categories = [
     "Points",
     "Rebounds",
+    "Assists",
     "Field Goal %",
-    "Three-Point %"
+    "Three-Point %",
+    "Free Throw %"
 ]
 
-# Normalize each category against its own reference target.
-# This makes unlike statistical units comparable.
+# Each statistic is normalized against a separate target.
+# These are illustrative targets, not league averages.
 
-player_values = [
-    (ppg / 20) * 100,
-    (rpg / 8) * 100,
-    (fg_percentage / 50) * 100,
-    (three_percentage / 45) * 100
+player_radar = [
+    PPG / 20 * 100,
+    RPG / 8 * 100,
+    APG / 5 * 100,
+    FG / 50 * 100,
+    THREE_PT / 45 * 100,
+    FT / 90 * 100
 ]
 
-target_values = [100, 100, 100, 100]
+target_radar = [100] * len(categories)
 
-fig_radar = go.Figure()
+radar = go.Figure()
 
-fig_radar.add_trace(go.Scatterpolar(
-    r=player_values,
+radar.add_trace(go.Scatterpolar(
+    r=player_radar,
     theta=categories,
     fill="toself",
-    name="Trey McKenney",
-    line=dict(color=MAIZE, width=3),
-    fillcolor="rgba(255,203,5,0.25)"
+    name="TREY McKENNEY",
+    line=dict(color=MAIZE, width=4),
+    fillcolor="rgba(255,203,5,0.22)"
 ))
 
-fig_radar.add_trace(go.Scatterpolar(
-    r=target_values,
+radar.add_trace(go.Scatterpolar(
+    r=target_radar,
     theta=categories,
     fill="none",
-    name="Reference Targets",
+    name="REFERENCE TARGET",
     line=dict(color=CYAN, width=2, dash="dash")
 ))
 
-fig_radar.update_layout(
+radar.update_layout(
+    template="plotly_dark",
+    paper_bgcolor="rgba(0,0,0,0)",
+    font=dict(color=WHITE, size=12),
     polar=dict(
-        bgcolor=NAVY,
+        bgcolor="rgba(5,11,29,0.8)",
         radialaxis=dict(
             visible=True,
-            range=[0, 125],
-            gridcolor="#52647D",
-            color=WHITE
+            range=[0,125],
+            gridcolor=GRID,
+            color=CYAN
         ),
         angularaxis=dict(
-            gridcolor="#52647D",
+            gridcolor=GRID,
             color=WHITE
         )
     ),
-    paper_bgcolor=NAVY,
-    font_color=WHITE,
     legend=dict(
         orientation="h",
         yanchor="bottom",
         y=-0.2,
         xanchor="center",
         x=0.5
-    )
+    ),
+    margin=dict(l=45,r=45,t=40,b=60)
 )
 
-st.plotly_chart(fig_radar, use_container_width=True)
+st.plotly_chart(radar, use_container_width=True)
 
 st.caption(
-    "Radar values are normalized to reference targets: "
-    "20 PPG, 8 RPG, 50% FG, and 45% three-point shooting."
+    "Reference targets: 20 PPG, 8 RPG, 5 APG, "
+    "50% FG, 45% 3PT, and 90% FT."
 )
 
 st.divider()
@@ -279,51 +392,83 @@ st.divider()
 # BROADCASTER'S CORNER
 # --------------------------------------------------
 
-st.header("🎙️ BROADCASTER'S CORNER")
+st.header("05 // BROADCASTER'S CORNER")
 
-st.subheader("The Story Behind the Numbers")
+st.markdown("""
+<div style="
+    background:linear-gradient(120deg,#102442,#071326);
+    border:1px solid #FFCB05;
+    border-radius:14px;
+    padding:22px;
+    box-shadow:0 0 18px rgba(255,203,5,.10);
+">
+    <div style="
+        color:#00D9FF;
+        font-size:12px;
+        letter-spacing:3px;">
+        THE STORY BEHIND THE NUMBERS
+    </div>
+    <h3 style="color:#FFCB05;">
+        A SCORING BREAKTHROUGH
+    </h3>
+    <p style="color:#FFFFFF;">
+        Trey McKenney delivered a 30-point performance
+        against Rutgers on December 9. His scoring production
+        is an important storyline to follow as Michigan's
+        season continues.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
-st.write(
-    f"{player_name} is averaging {ppg:.1f} points and "
-    f"{rpg:.1f} rebounds per game in this prototype's "
-    f"{season} player report."
-)
-
-st.write(
-    f"His shooting profile currently shows {fg_percentage:.1f}% "
-    f"from the field and {three_percentage:.1f}% from three-point range."
-)
+st.write("")
 
 st.info(
-    "The goal of Eagles Hill is to turn basketball data "
-    "into understandable stories that fans can see, learn "
-    "from, and discuss."
+    "Eagles Hill connects basketball statistics, "
+    "visual storytelling, and broadcasting to help fans "
+    "understand the game beyond the scoreboard."
 )
 
 st.divider()
 
 # --------------------------------------------------
-# ABOUT THE PROJECT
+# PROJECT IDENTITY
 # --------------------------------------------------
 
-st.header("ABOUT EAGLES HILL")
+st.header("06 // THE EAGLES HILL MISSION")
 
-st.write(
-    "Eagles Hill Sports Analytics and Broadcasting is a "
-    "sports analytics project using Python, Streamlit, "
-    "data visualization, and basketball storytelling."
-)
-
-st.write(
-    "This prototype focuses on presenting player performance "
-    "through statistics, graphics, and broadcaster-style analysis."
-)
-
-st.markdown(
-    "**ANALYZE. UNDERSTAND. TEACH. COMMUNICATE.**"
-)
+st.markdown("""
+<div style="
+    text-align:center;
+    padding:25px;
+    background:#09162E;
+    border:1px solid #00D9FF;
+    border-radius:14px;
+">
+    <div style="
+        color:#FFCB05;
+        font-size:22px;
+        font-weight:900;
+        letter-spacing:3px;">
+        ANALYZE.
+        UNDERSTAND.
+        TEACH.
+        COMMUNICATE.
+    </div>
+    <p style="
+        color:#FFFFFF;
+        margin-top:15px;">
+        Turning Basketball Data Into Stories.
+    </p>
+    <div style="
+        color:#00D9FF;
+        font-size:11px;
+        letter-spacing:3px;">
+        EAGLES HILL SPORTS ANALYTICS & BROADCASTING
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 st.caption(
     "Eagles Hill Sports Analytics and Broadcasting | "
-    "Michigan Wolverines Basketball"
+    "Michigan Wolverines Basketball | Prototype"
 )
