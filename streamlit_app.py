@@ -764,3 +764,22 @@ st.markdown("""
     TURNING BASKETBALL DATA INTO STORIES
 </div>
 """, unsafe_allow_html=True)
+
+st.markdown("""
+<div style="text-align:center; margin-top:20px;">
+    <a href="https://www.youtube.com/@Eagles_Hill"
+       target="_blank"
+       style="
+       display:inline-block;
+       background:linear-gradient(90deg,#FF0000,#CC0000);
+       color:white;
+       padding:12px 26px;
+       border-radius:8px;
+       text-decoration:none;
+       font-weight:800;
+       letter-spacing:1px;
+       ">
+       ▶ SUBSCRIBE ON YOUTUBE
+    </a>
+</div>
+""", unsafe_allow_html=True)
