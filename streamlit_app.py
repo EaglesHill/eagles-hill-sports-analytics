@@ -4,19 +4,15 @@ import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
 
-# --------------------------------------------------
-# PAGE CONFIGURATION
-# --------------------------------------------------
+# ==========================================
+# EAGLES HILL SPORTS ANALYTICS
+# ==========================================
 
 st.set_page_config(
-    page_title="Eagles Hill | Trey McKenney Analytics",
+    page_title="Eagles Hill Sports Analytics",
     page_icon="🏀",
     layout="wide"
 )
-
-# --------------------------------------------------
-# COLORS
-# --------------------------------------------------
 
 NAVY = "#071426"
 MAIZE = "#FFCB05"
@@ -24,23 +20,22 @@ CYAN = "#00D9FF"
 WHITE = "#F4F8FF"
 MUTED = "#9CB0C9"
 
-# --------------------------------------------------
-# FUTURISTIC DESIGN
-# --------------------------------------------------
+# ==========================================
+# WEBSITE DESIGN
+# ==========================================
 
 st.markdown("""
 <style>
 .stApp {
     background:
         radial-gradient(circle at 15% 10%, #12365b 0%, transparent 32%),
-        linear-gradient(135deg, #06101f 0%, #0a1c33 55%, #071426 100%);
+        linear-gradient(135deg, #06101f, #0a1c33 55%, #071426);
     color: #F4F8FF;
 }
 
 .block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
     max-width: 1400px;
+    padding-top: 2rem;
 }
 
 h1, h2, h3 {
@@ -48,7 +43,7 @@ h1, h2, h3 {
     letter-spacing: 1px;
 }
 
-p, label, span {
+p {
     color: #F4F8FF;
 }
 
@@ -57,7 +52,7 @@ p, label, span {
     border: 1px solid #00D9FF;
     border-radius: 18px;
     padding: 30px;
-    box-shadow: 0 0 25px rgba(0,217,255,0.12);
+    box-shadow: 0 0 25px rgba(0,217,255,.15);
     margin-bottom: 25px;
 }
 
@@ -69,25 +64,24 @@ p, label, span {
 }
 
 .hero-subtitle {
-    font-size: 15px;
     color: #00D9FF;
     letter-spacing: 3px;
+    font-size: 15px;
 }
 
 .section {
     border-left: 4px solid #00D9FF;
     padding-left: 13px;
-    margin-top: 28px;
+    margin-top: 30px;
     margin-bottom: 15px;
 }
 
 .metric-card {
     background: linear-gradient(145deg, #102b49, #08172a);
-    border: 1px solid rgba(0,217,255,0.45);
+    border: 1px solid rgba(0,217,255,.45);
     border-radius: 13px;
     padding: 17px;
     text-align: center;
-    min-height: 115px;
 }
 
 .metric-label {
@@ -100,11 +94,6 @@ p, label, span {
     color: #FFCB05;
     font-size: 32px;
     font-weight: 900;
-}
-
-.metric-note {
-    color: #00D9FF;
-    font-size: 11px;
 }
 
 .info-card {
@@ -124,49 +113,32 @@ p, label, span {
     font-size: 12px;
     letter-spacing: 2px;
 }
-
-div[data-testid="stMetric"] {
-    background: #102b49;
-    border: 1px solid #00D9FF;
-    padding: 15px;
-    border-radius: 12px;
-}
-
-div[data-testid="stMetricLabel"] {
-    color: #9CB0C9;
-}
-
-div[data-testid="stMetricValue"] {
-    color: #FFCB05;
-}
 </style>
 """, unsafe_allow_html=True)
 
-# --------------------------------------------------
-# MAIN HEADER
-# --------------------------------------------------
+# ==========================================
+# HEADER
+# ==========================================
 
 st.markdown("""
 <div class="hero">
     <div class="hero-title">EAGLES HILL</div>
-    <div style="font-size:20px; font-weight:800; color:#F4F8FF;">
+    <div style="font-size:20px;font-weight:800;">
         SPORTS ANALYTICS & BROADCASTING
     </div>
     <div class="hero-subtitle">
         TURNING BASKETBALL DATA INTO STORIES
     </div>
     <br>
-    <div style="color:#F4F8FF;">
-        ANALYZE. &nbsp; UNDERSTAND. &nbsp; TEACH. &nbsp; COMMUNICATE.
-    </div>
+    ANALYZE. &nbsp; UNDERSTAND. &nbsp; TEACH. &nbsp; COMMUNICATE.
 </div>
 """, unsafe_allow_html=True)
 
-st.caption("UNIVERSITY OF MICHIGAN MEN'S BASKETBALL | 2026–27 SEASON")
+st.caption("UNIVERSITY OF MICHIGAN MEN'S BASKETBALL | 2026–27")
 
-# --------------------------------------------------
+# ==========================================
 # 01 | PLAYER SPOTLIGHT
-# --------------------------------------------------
+# ==========================================
 
 st.markdown(
     '<div class="section"><h2>01 | PLAYER SPOTLIGHT</h2></div>',
@@ -183,7 +155,6 @@ st.markdown("""
     padding: 55px 20px;
     text-align: center;
     box-shadow: 0 0 25px rgba(0,217,255,.25);
-    position: relative;
 ">
     <div style="
         color:#00D9FF;
@@ -234,8 +205,7 @@ st.markdown("""
         height:2px;
         background:linear-gradient(90deg,transparent,#00D9FF,transparent);
         margin:30px auto 0 auto;
-    ">
-    </div>
+    "></div>
 
     <div style="
         color:#FFCB05;
@@ -250,36 +220,33 @@ st.markdown("""
 
 st.markdown("""
 <div class="info-card">
-    <h2 style="margin-bottom:5px;">THE PLAYER BEHIND THE NUMBERS</h2>
-    <p style="color:#00D9FF;">
-        MICHIGAN WOLVERINES | GUARD
-    </p>
+    <h2>THE PLAYER BEHIND THE NUMBERS</h2>
+    <p style="color:#00D9FF;">MICHIGAN WOLVERINES | GUARD</p>
     <p>
-        This player spotlight explores Trey's offensive production,
-        shooting performance, and impact on the court through
-        basketball statistics and visual storytelling.
+        Explore Trey's offensive production, shooting performance,
+        and impact on the court through basketball statistics
+        and visual storytelling.
     </p>
 </div>
 """, unsafe_allow_html=True)
 
-# --------------------------------------------------
+# ==========================================
 # 02 | PLAYER PERFORMANCE
-# --------------------------------------------------
+# ==========================================
 
 st.markdown(
     '<div class="section"><h2>02 | PLAYER PERFORMANCE</h2></div>',
     unsafe_allow_html=True
 )
 
-# Provisional calculated totals used in this prototype.
-# Verify against the official cumulative statistics before
-# presenting these as final season averages.
+# Provisional calculated figures from the previous prototype.
+# Verify official cumulative statistics before publishing.
 
 games_played = 11
 
 points_total = 159 + 30
 rebounds_total = 33 + 6
-assists_total = 28 + 0
+assists_total = 28
 
 field_goals_made = 54 + 9
 field_goals_attempted = 134 + 16
@@ -305,7 +272,7 @@ with col1:
     <div class="metric-card">
         <div class="metric-label">POINTS PER GAME</div>
         <div class="metric-value">{ppg:.1f}</div>
-        <div class="metric-note">PPG</div>
+        <div style="color:#00D9FF;">PPG</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -314,7 +281,7 @@ with col2:
     <div class="metric-card">
         <div class="metric-label">REBOUNDS PER GAME</div>
         <div class="metric-value">{rpg:.1f}</div>
-        <div class="metric-note">RPG</div>
+        <div style="color:#00D9FF;">RPG</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -323,18 +290,18 @@ with col3:
     <div class="metric-card">
         <div class="metric-label">ASSISTS PER GAME</div>
         <div class="metric-value">{apg:.1f}</div>
-        <div class="metric-note">APG</div>
+        <div style="color:#00D9FF;">APG</div>
     </div>
     """, unsafe_allow_html=True)
 
 st.caption(
-    "Provisional calculated 11-game averages through December 9, 2026. "
-    "Verify against official season totals."
+    "Provisional calculated 11-game averages. "
+    "Confirm against official season totals before publication."
 )
 
-# --------------------------------------------------
+# ==========================================
 # 03 | SHOOTING PERFORMANCE
-# --------------------------------------------------
+# ==========================================
 
 st.markdown(
     '<div class="section"><h2>03 | SHOOTING PERFORMANCE</h2></div>',
@@ -342,8 +309,16 @@ st.markdown(
 )
 
 shooting_data = pd.DataFrame({
-    "Category": ["Field Goal %", "Three-Point %", "Free Throw %"],
-    "Percentage": [fg_pct, three_pct, ft_pct]
+    "Category": [
+        "Field Goal %",
+        "Three-Point %",
+        "Free Throw %"
+    ],
+    "Percentage": [
+        fg_pct,
+        three_pct,
+        ft_pct
+    ]
 })
 
 fig_shooting = px.bar(
@@ -370,15 +345,14 @@ fig_shooting.update_layout(
         range=[0, 100],
         gridcolor="#24496b"
     ),
-    xaxis_title="",
-    margin=dict(t=35, b=20)
+    xaxis_title=""
 )
 
 st.plotly_chart(fig_shooting, use_container_width=True)
 
-# --------------------------------------------------
+# ==========================================
 # 04 | OFFENSIVE PRODUCTION
-# --------------------------------------------------
+# ==========================================
 
 st.markdown(
     '<div class="section"><h2>04 | OFFENSIVE PRODUCTION</h2></div>',
@@ -413,15 +387,14 @@ fig_production.update_layout(
         title="Average Per Game",
         gridcolor="#24496b"
     ),
-    xaxis_title="",
-    margin=dict(t=35, b=20)
+    xaxis_title=""
 )
 
 st.plotly_chart(fig_production, use_container_width=True)
 
-# --------------------------------------------------
+# ==========================================
 # 05 | PLAYER PERFORMANCE RADAR
-# --------------------------------------------------
+# ==========================================
 
 st.markdown(
     '<div class="section"><h2>05 | PLAYER PERFORMANCE RADAR</h2></div>',
@@ -482,20 +455,19 @@ fig_radar.update_layout(
     ),
     paper_bgcolor="rgba(0,0,0,0)",
     font=dict(color=WHITE),
-    showlegend=False,
-    margin=dict(t=35, b=35, l=50, r=50)
+    showlegend=False
 )
 
 st.plotly_chart(fig_radar, use_container_width=True)
 
 st.caption(
     "Radar values are normalized against illustrative benchmarks, "
-    "not league rankings. A score of 100 represents the benchmark."
+    "not league rankings. 100 represents the benchmark."
 )
 
-# --------------------------------------------------
+# ==========================================
 # 06 | RUTGERS GAME SPOTLIGHT
-# --------------------------------------------------
+# ==========================================
 
 st.markdown(
     '<div class="section"><h2>06 | GAME SPOTLIGHT: RUTGERS</h2></div>',
@@ -508,8 +480,8 @@ st.markdown("""
     <p style="color:#00D9FF;">MICHIGAN AT RUTGERS</p>
     <h1 style="font-size:42px;">30 POINTS</h1>
     <p>
-        Trey McKenney recorded a career-high 30 points against Rutgers,
-        adding 6 rebounds. He shot 9-for-16 from the field,
+        Trey McKenney recorded 30 points and 6 rebounds
+        against Rutgers. He shot 9-for-16 from the field,
         including 4-for-9 from three-point range.
     </p>
     <p style="color:#FFCB05;">
@@ -529,9 +501,9 @@ with game_col2:
 with game_col3:
     st.metric("THREE-POINTERS", "4")
 
-# --------------------------------------------------
+# ==========================================
 # 07 | BROADCASTER'S CORNER
-# --------------------------------------------------
+# ==========================================
 
 st.markdown(
     '<div class="section"><h2>07 | BROADCASTER\'S CORNER</h2></div>',
@@ -543,15 +515,15 @@ st.markdown("""
     <h3 style="color:#00D9FF;">THE STORY BEHIND THE NUMBERS</h3>
 
     <p>
-        Trey McKenney's 30-point performance against Rutgers
+        Trey McKenney's performance against Rutgers
         demonstrated his ability to create offense and score
         from multiple areas of the floor.
     </p>
 
     <p>
-        His season averages provide a broader picture of his
-        production, while the Rutgers game highlights his
-        individual scoring potential.
+        Season averages provide a broader picture of his
+        production, while individual games highlight
+        his scoring potential.
     </p>
 
     <h3 style="color:#FFCB05;">BROADCAST TAKEAWAY</h3>
@@ -563,9 +535,9 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# --------------------------------------------------
+# ==========================================
 # 08 | PROJECT MISSION
-# --------------------------------------------------
+# ==========================================
 
 st.markdown(
     '<div class="section"><h2>08 | THE EAGLES HILL MISSION</h2></div>',
@@ -588,9 +560,9 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# --------------------------------------------------
+# ==========================================
 # FOOTER
-# --------------------------------------------------
+# ==========================================
 
 st.markdown("""
 <div class="footer">
