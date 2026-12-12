@@ -1,4 +1,3 @@
-
 import streamlit as st
 import plotly.graph_objects as go
 import pandas as pd
@@ -313,9 +312,39 @@ with home_tab:
     </div>
     """, unsafe_allow_html=True)
 
+<<<<<<< HEAD
     st.markdown(
         '<div class="section-title">FEATURED PLAYER SPOTLIGHT</div>',
         unsafe_allow_html=True
+=======
+# --------------------------------------------------
+# HEADER
+# --------------------------------------------------
+
+st.markdown("""
+<div class="hero">
+    <div class="hero-title">EAGLES HILL</div>
+    <div class="hero-subtitle">SPORTS ANALYTICS & BROADCASTING</div>
+    <br>
+    <h2>Turning Basketball Data Into Stories</h2>
+    <p>ANALYZE. &nbsp; UNDERSTAND. &nbsp; TEACH. &nbsp; COMMUNICATE.</p>
+</div>
+""", unsafe_allow_html=True)
+
+
+# --------------------------------------------------
+# PLAYER SPOTLIGHT
+# --------------------------------------------------
+
+section("PLAYER SPOTLIGHT")
+
+profile_col, info_col = st.columns([1, 2])
+
+with profile_col:
+    st.image(
+        "https://images.sidearmdev.com/convert?type=webp&url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fmgoblue.com%2Fimages%2F2026%2F3%2F5%2FUSATSI_28264028.jpg",
+        use_container_width=True
+>>>>>>> 64e813b6a6d6c77d0953a411e0a8d1ff3d643c52
     )
 
     image_col, profile_col = st.columns([1, 1.5])
@@ -513,6 +542,7 @@ with analytics_tab:
 
     cols = st.columns(3)
 
+<<<<<<< HEAD
     for col, (label, value, maximum, unit) in zip(cols, gauge_data):
         with col:
             gauge = go.Figure(go.Indicator(
@@ -521,6 +551,55 @@ with analytics_tab:
                 number={
                     "font": {"color": "#FFCB05", "size": 28},
                     "suffix": f" {unit}"
+=======
+section("SHOOTING PERFORMANCE")
+
+columns = st.columns(3)
+
+for column, (label, value) in zip(columns, shooting_stats.items()):
+    with column:
+        st.markdown(f"""
+        <div class="stat-card">
+            <div class="stat-label">{label.upper()}</div>
+            <div class="stat-number">{value}%</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+
+# --------------------------------------------------
+# PERFORMANCE GAUGES
+# --------------------------------------------------
+
+section("PERFORMANCE GAUGES")
+
+gauge_columns = st.columns(3)
+
+gauge_data = [
+    ("SCORING", points, 30, "PPG"),
+    ("REBOUNDING", rebounds, 15, "RPG"),
+    ("PLAYMAKING", assists, 12, "APG")
+]
+
+for column, (label, value, maximum, unit) in zip(
+    gauge_columns, gauge_data
+):
+    with column:
+        gauge = go.Figure(go.Indicator(
+            mode="gauge+number",
+            value=value,
+            number={
+                "font": {"color": "#FFCB05", "size": 30},
+                "suffix": f" {unit}"
+            },
+            title={
+                "text": label,
+                "font": {"color": "#00D9FF", "size": 17}
+            },
+            gauge={
+                "axis": {
+                    "range": [0, maximum],
+                    "tickcolor": "#A9C7DF"
+>>>>>>> 64e813b6a6d6c77d0953a411e0a8d1ff3d643c52
                 },
                 title={
                     "text": label,
@@ -544,6 +623,7 @@ with analytics_tab:
                 }
             ))
 
+<<<<<<< HEAD
             gauge.update_layout(
                 height=250,
                 paper_bgcolor="rgba(0,0,0,0)",
@@ -591,6 +671,117 @@ with analytics_tab:
         font=dict(color="white"),
         height=400
     )
+=======
+        gauge.update_layout(
+            height=250,
+            paper_bgcolor="rgba(0,0,0,0)",
+            font_color="white",
+            margin=dict(l=20, r=20, t=45, b=10)
+        )
+
+        st.plotly_chart(gauge, use_container_width=True)
+
+
+# --------------------------------------------------
+# STATISTICAL BREAKDOWN
+# --------------------------------------------------
+
+section("STATISTICAL BREAKDOWN")
+
+chart_data = pd.DataFrame({
+    "Statistic": ["Points", "Rebounds", "Assists"],
+    "Average": [points, rebounds, assists]
+})
+
+bar_chart = go.Figure()
+
+bar_chart.add_trace(go.Bar(
+    x=chart_data["Statistic"],
+    y=chart_data["Average"],
+    marker=dict(
+        color=["#FFCB05", "#00D9FF", "#7C83FD"],
+        line=dict(color="#FFFFFF", width=1)
+    ),
+    text=chart_data["Average"],
+    textposition="outside",
+    textfont=dict(color="white", size=15)
+))
+
+bar_chart.update_layout(
+    title={
+        "text": "PLAYER STATISTICAL PROFILE",
+        "font": {"color": "#00D9FF", "size": 20}
+    },
+    xaxis=dict(title="Performance Category", color="white"),
+    yaxis=dict(
+        title="Average Per Game",
+        color="white",
+        gridcolor="rgba(255,255,255,0.12)"
+    ),
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(8,20,36,0.8)",
+    font=dict(color="white"),
+    height=420,
+    margin=dict(l=30, r=30, t=70, b=50)
+)
+
+st.plotly_chart(bar_chart, use_container_width=True)
+
+st.caption(
+    "Points, rebounds, and assists use different statistical units."
+)
+
+
+# --------------------------------------------------
+# PLAYER PERFORMANCE RADAR
+# --------------------------------------------------
+
+section("PLAYER PERFORMANCE PROFILE")
+
+radar_categories = [
+    "Scoring",
+    "Rebounding",
+    "Playmaking",
+    "Playing Time"
+]
+
+radar_values = [
+    points / 30 * 100,
+    rebounds / 15 * 100,
+    assists / 12 * 100,
+    minutes / 40 * 100
+]
+
+radar_chart = go.Figure()
+
+radar_chart.add_trace(go.Scatterpolar(
+    r=radar_values + [radar_values[0]],
+    theta=radar_categories + [radar_categories[0]],
+    fill="toself",
+    fillcolor="rgba(0,217,255,0.20)",
+    line=dict(color="#00D9FF", width=3),
+    name="Player Profile"
+))
+
+radar_chart.update_layout(
+    polar=dict(
+        bgcolor="rgba(8,20,36,0.8)",
+        radialaxis=dict(
+            visible=True,
+            range=[0, 100],
+            color="#A9C7DF",
+            gridcolor="rgba(0,217,255,0.25)"
+        ),
+        angularaxis=dict(color="white")
+    ),
+    paper_bgcolor="rgba(0,0,0,0)",
+    font=dict(color="white"),
+    height=450,
+    showlegend=False
+)
+
+st.plotly_chart(radar_chart, use_container_width=True)
+>>>>>>> 64e813b6a6d6c77d0953a411e0a8d1ff3d643c52
 
     st.plotly_chart(bar, use_container_width=True)
 
@@ -868,6 +1059,25 @@ st.markdown("""
     <br><br>
     <a href="https://eagleshillsports.com">
        EAGLESHILLSPORTS.COM
+    </a>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div style="text-align:center; margin-top:20px;">
+    <a href="https://www.youtube.com/@Eagles_Hill"
+       target="_blank"
+       style="
+       display:inline-block;
+       background:linear-gradient(90deg,#FF0000,#CC0000);
+       color:white;
+       padding:12px 26px;
+       border-radius:8px;
+       text-decoration:none;
+       font-weight:800;
+       letter-spacing:1px;
+       ">
+       ▶ SUBSCRIBE ON YOUTUBE
     </a>
 </div>
 """, unsafe_allow_html=True)
