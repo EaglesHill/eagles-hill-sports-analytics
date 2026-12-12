@@ -5,149 +5,427 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eagles Hill | Sports Analytics & Broadcasting</title>
-
 <style>
+:root {
+    --navy: #071426;
+    --navy2: #102746;
+    --maize: #FFCB05;
+    --cyan: #00D9FF;
+    --white: #F4F7FC;
+    --muted: #B8C5D8;
+}
+
+* { box-sizing: border-box; scroll-behavior: smooth; }
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #071426;
-    color: white;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.7;
 }
+
 header {
     text-align: center;
-    padding: 65px 20px;
-    background: linear-gradient(135deg, #071426, #173c68);
+    padding: 65px 20px 45px;
+    background:
+      radial-gradient(circle at top, #17436c 0%, transparent 65%),
+      linear-gradient(135deg, #071426, #102746);
 }
-h1 {
-    font-size: 42px;
-    margin-bottom: 10px;
+
+.logo {
+    font-size: 58px;
+    margin-bottom: 5px;
 }
-.gold {
-    color: #FFCB05;
+
+header h1 {
+    font-size: clamp(34px, 6vw, 58px);
+    letter-spacing: 4px;
+    margin: 0;
 }
+
+.gold { color: var(--maize); }
+.cyan { color: var(--cyan); }
+
 .tagline {
     font-size: 19px;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    font-weight: bold;
 }
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 10px;
+    background: rgba(3, 11, 22, .97);
+    border-top: 1px solid #24415f;
+    border-bottom: 1px solid #24415f;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: .7px;
+    padding: 10px 13px;
+    border-radius: 5px;
+    transition: .2s;
+}
+
+nav a:hover {
+    background: var(--maize);
+    color: var(--navy);
+}
+
 section {
-    max-width: 1100px;
+    max-width: 1150px;
     margin: auto;
-    padding: 40px 20px;
-    text-align: center;
+    padding: 75px 24px;
+    scroll-margin-top: 75px;
 }
+
+section:nth-of-type(even) {
+    background: rgba(255,255,255,.025);
+}
+
+.section-label {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
 h2 {
-    color: #FFCB05;
+    color: var(--maize);
+    font-size: clamp(27px, 4vw, 38px);
+    margin: 8px 0 20px;
 }
-button, .link {
+
+h3 { color: var(--cyan); }
+
+p { color: var(--muted); }
+
+.hero-text {
+    max-width: 760px;
+    margin: 20px auto;
+    font-size: 19px;
+}
+
+.center { text-align: center; }
+
+.panel {
+    background: linear-gradient(145deg, #102746, #0b1c31);
+    border: 1px solid #24415f;
+    border-radius: 12px;
+    padding: 26px;
+    margin-top: 22px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.card {
+    background: #102746;
+    border: 1px solid #24415f;
+    border-radius: 10px;
+    padding: 23px;
+}
+
+.card h3 { margin-top: 0; }
+
+.subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.subnav a, .main-link {
     display: inline-block;
-    background: #FFCB05;
-    color: #071426;
-    padding: 14px 24px;
+    padding: 11px 18px;
+    background: var(--maize);
+    color: var(--navy);
     border-radius: 6px;
     text-decoration: none;
     font-weight: bold;
-    border: none;
 }
-iframe {
+
+.subnav a:hover, .main-link:hover {
+    background: var(--cyan);
+}
+
+.stat {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--maize);
+}
+
+.analytics-frame {
     width: 100%;
-    height: 850px;
-    border: 0;
-    border-radius: 10px;
+    min-height: 1100px;
+    border: 1px solid #24415f;
+    border-radius: 12px;
     background: white;
+    margin-top: 25px;
 }
+
+.source-list li {
+    color: var(--muted);
+    margin: 12px 0;
+}
+
 footer {
     text-align: center;
-    padding: 25px;
+    padding: 35px 20px;
     background: #030b16;
-    color: #bbb;
+    border-top: 1px solid #24415f;
+}
+
+footer p { margin: 5px; }
+
+@media (max-width: 650px) {
+    nav { gap: 3px; }
+    nav a { font-size: 11px; padding: 9px 8px; }
+    header { padding: 45px 15px; }
+    section { padding: 55px 18px; }
+    .analytics-frame { min-height: 900px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>EAGLES HILL</h1>
+<header id="home">
+    <div class="logo">🏀</div>
+    <h1>EAGLES <span class="gold">HILL</span></h1>
     <p class="gold tagline">SPORTS ANALYTICS & BROADCASTING</p>
-    <p>Turning Basketball Data Into Stories.</p>
-    <p class="gold">ANALYZE. UNDERSTAND. TEACH. COMMUNICATE.</p>
+    <p class="hero-text">Turning Basketball Data Into Stories.</p>
+    <p class="cyan"><strong>ANALYZE. UNDERSTAND. TEACH. COMMUNICATE.</strong></p>
 </header>
 
-<section>
+<nav>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT EAGLES HILL</a>
+    <a href="#analytics">PLAYER ANALYTICS</a>
+    <a href="#broadcast">BROADCASTER'S CORNER</a>
+    <a href="#sources">DATA & SOURCES</a>
+</nav>
+
+<!-- HOME -->
+<section class="center">
+    <div class="section-label">Welcome</div>
     <h2>WELCOME TO EAGLES HILL</h2>
-    <p>
-    Eagles Hill transforms basketball statistics into
-    meaningful stories through data analysis,
-    visualization, and broadcasting.
+    <p class="hero-text">
+        Eagles Hill transforms basketball statistics into meaningful
+        insights and stories through Python programming, statistical
+        analysis, data visualization, and sports broadcasting.
     </p>
+    <div class="panel">
+        <h3>Beyond the Numbers</h3>
+        <p>
+            Basketball statistics tell us what happened.
+            Analytics helps us understand what those numbers mean.
+            Storytelling helps us communicate those insights to others.
+        </p>
+    </div>
 </section>
 
-<section>
+<!-- ABOUT -->
+<section id="about">
+    <div class="section-label">Who We Are</div>
     <h2>ABOUT EAGLES HILL</h2>
-
-    <p><strong>Turning Basketball Data Into Stories.</strong></p>
-
     <p>
-    Eagles Hill Sports Analytics and Broadcasting is a
-    sports analytics initiative focused on transforming
-    basketball statistics into meaningful insights,
-    visualizations, and compelling stories.
+        Eagles Hill Sports Analytics and Broadcasting is a sports
+        analytics initiative focused on transforming basketball
+        statistics into meaningful insights, visualizations,
+        and compelling stories.
     </p>
-
     <p>
-    Through data analysis, Python programming, statistical
-    interpretation, and sports broadcasting, Eagles Hill
-    makes basketball information easier to understand,
-    explore, and communicate.
+        Through Python programming, statistical interpretation,
+        data visualization, and sports broadcasting, Eagles Hill
+        makes basketball information easier to understand, explore,
+        and communicate.
     </p>
 
-    <h2>OUR MISSION</h2>
-    <p>
-    To analyze basketball data, uncover meaningful insights,
-    and communicate the stories behind the numbers.
-    </p>
+    <div class="subnav">
+        <a href="#mission">OUR MISSION</a>
+        <a href="#approach">OUR APPROACH</a>
+        <a href="#vision">OUR VISION</a>
+    </div>
 
-    <h2>OUR APPROACH</h2>
+    <div class="panel" id="mission">
+        <h3>OUR MISSION</h3>
+        <p>
+            To use the power of sports analytics, data visualization,
+            and storytelling to make basketball statistics easier
+            to understand, inform audiences, and connect fans with
+            the game beyond the numbers.
+        </p>
+    </div>
 
-    <p><strong>ANALYZE.</strong> Explore basketball statistics using data and Python.</p>
+    <div class="panel" id="approach">
+        <h3>OUR APPROACH</h3>
+        <p>
+            We combine Python programming, statistical analysis,
+            data visualization, and sports broadcasting to transform
+            basketball data into meaningful insights and compelling
+            stories. Analytics should not just display numbers;
+            it should explain what those numbers mean.
+        </p>
+        <div class="grid">
+            <div class="card">
+                <h3>ANALYZE</h3>
+                <p>Explore basketball statistics using data and Python.</p>
+            </div>
+            <div class="card">
+                <h3>UNDERSTAND</h3>
+                <p>Identify trends, performance, and meaningful insights.</p>
+            </div>
+            <div class="card">
+                <h3>TEACH</h3>
+                <p>Make statistical concepts accessible and engaging.</p>
+            </div>
+            <div class="card">
+                <h3>COMMUNICATE</h3>
+                <p>Turn data into visualizations and broadcasting stories.</p>
+            </div>
+        </div>
+    </div>
 
-    <p><strong>UNDERSTAND.</strong> Identify trends, performance, and meaningful insights.</p>
-
-    <p><strong>TEACH.</strong> Make statistical concepts accessible and engaging.</p>
-
-    <p><strong>COMMUNICATE.</strong> Turn data into visualizations and broadcasting stories.</p>
-
-    <h2>OUR VISION</h2>
-    <p>
-    To create opportunities at the intersection of sports
-    analytics, technology, education, and broadcasting.
-    </p>
-
-    <p class="gold">
-    EAGLES HILL — ANALYZE. UNDERSTAND. TEACH. COMMUNICATE.
-    </p>
+    <div class="panel" id="vision">
+        <h3>OUR VISION</h3>
+        <p>
+            To build an accessible sports analytics and broadcasting
+            platform that connects basketball fans, students, and
+            the sports community through interactive data,
+            player analysis, education, and storytelling.
+        </p>
+    </div>
 </section>
 
-<section>
-    <h2>PLAYER SPOTLIGHT</h2>
-    <p>Explore our basketball analytics prototype featuring
-    Trey McKenney of the Michigan Wolverines.</p>
-    <a class="link"
-       href="https://eagles-hill-sports-analytics-hvq6rrulxt5rf5nie8utnt.streamlit.app/"
-       target="_blank">OPEN PLAYER ANALYTICS</a>
-</section>
+<!-- PLAYER ANALYTICS -->
+<section id="analytics">
+    <div class="section-label">The Numbers Behind the Game</div>
+    <h2>PLAYER ANALYTICS</h2>
+    <p>
+        Explore the Eagles Hill basketball analytics prototype
+        featuring Trey McKenney of the University of Michigan
+        Wolverines.
+    </p>
+    <div class="panel">
+        <h3 class="gold">PLAYER SPOTLIGHT: TREY McKENNEY</h3>
+        <p>
+            Explore player performance through statistical analysis,
+            visualizations, and insights that go beyond traditional
+            box-score numbers.
+        </p>
+        <p class="cyan">
+            Prototype statistics are a dated snapshot, not a live data feed.
+        </p>
+    </div>
 
-<section>
-    <h2>EXPLORE THE LIVE PROTOTYPE</h2>
     <iframe
-      src="https://eagles-hill-sports-analytics-hvq6rrulxt5rf5nie8utnt.streamlit.app/?embed=true"
-      title="Eagles Hill Sports Analytics">
+        class="analytics-frame"
+        src="https://eagles-hill-sports-analytics-hvq6rrulxt5rf5nie8utnt.streamlit.app/?embed=true"
+        title="Eagles Hill Player Analytics Prototype"
+        loading="lazy">
     </iframe>
+
+    <p class="center">
+        If the embedded prototype does not load,
+        <a class="gold" href="https://eagles-hill-sports-analytics-hvq6rrulxt5rf5nie8utnt.streamlit.app/" target="_blank">
+            open the analytics website directly
+        </a>.
+    </p>
+</section>
+
+<!-- BROADCASTER'S CORNER -->
+<section id="broadcast">
+    <div class="section-label">From Data to Storytelling</div>
+    <h2>BROADCASTER'S CORNER</h2>
+    <p>
+        Numbers become more powerful when we explain what they mean.
+        Broadcaster's Corner connects basketball analytics with
+        communication, education, and storytelling.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>THE STAT</h3>
+            <p>Identify a meaningful player statistic or performance trend.</p>
+        </div>
+        <div class="card">
+            <h3>THE INSIGHT</h3>
+            <p>Use analysis and visualization to understand what the data reveals.</p>
+        </div>
+        <div class="card">
+            <h3>THE STORY</h3>
+            <p>Translate the insight into a clear and engaging basketball story.</p>
+        </div>
+    </div>
+
+    <div class="panel center">
+        <h3>TURNING BASKETBALL DATA INTO STORIES</h3>
+        <p>
+            Our goal is not simply to show statistics.
+            It is to help audiences understand the game
+            through meaningful information and communication.
+        </p>
+        <a class="main-link" href="https://www.youtube.com/@Eagles_Hill" target="_blank">
+            VISIT EAGLES HILL ON YOUTUBE
+        </a>
+    </div>
+</section>
+
+<!-- DATA AND SOURCES -->
+<section id="sources">
+    <div class="section-label">Transparency & Information</div>
+    <h2>DATA & SOURCES</h2>
+    <p>
+        Reliable analysis begins with understanding where information
+        comes from. Eagles Hill aims to communicate its data sources
+        and explain how statistics are interpreted.
+    </p>
+
+    <div class="panel">
+        <h3>PLAYER DATA</h3>
+        <ul class="source-list">
+            <li>University of Michigan Athletics — player and team information.</li>
+            <li>Eagles Hill player analytics prototype — statistical presentation and visualizations.</li>
+            <li>Python — data processing, analysis, and visualization.</li>
+        </ul>
+    </div>
+
+    <div class="panel">
+        <h3>HOW WE USE DATA</h3>
+        <p>
+            Statistics are organized and analyzed to identify patterns,
+            explain performance, and communicate insights.
+            Visualizations are designed to make information easier to explore.
+        </p>
+        <p class="cyan">
+            Prototype figures should be interpreted in the context
+            of their stated reporting period and source.
+        </p>
+    </div>
 </section>
 
 <footer>
-    <p>EAGLES HILL SPORTS ANALYTICS & BROADCASTING</p>
-    <p>Analyze. Understand. Teach. Communicate.</p>
+    <p class="gold"><strong>EAGLES HILL SPORTS ANALYTICS & BROADCASTING</strong></p>
+    <p>ANALYZE. UNDERSTAND. TEACH. COMMUNICATE.</p>
+    <p>Turning Basketball Data Into Stories.</p>
+    <p>© 2026 Eagles Hill</p>
 </footer>
 
 </body>
