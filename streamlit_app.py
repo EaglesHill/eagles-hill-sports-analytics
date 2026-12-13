@@ -788,11 +788,9 @@ TURNING BASKETBALL DATA INTO STORIES."""
         </div>
         """, unsafe_allow_html=True)
 
-        st.text_area(
-            "Your script — ready to read or copy:",
-            value=script,
-            height=390
-        )
+       st.markdown("### Your script — ready to read or copy:")
+
+st.code(script, language=None)
 
 # --------------------------------------------------
 # DATA AND SOURCES
