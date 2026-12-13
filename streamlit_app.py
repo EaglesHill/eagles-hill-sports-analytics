@@ -16,26 +16,28 @@ st.set_page_config(
 
 PLAYER = "Trey McKenney"
 SEASON = "2026–27"
-GAMES = 10
-UPDATED = "December 5, 2026"
+GAMES = 12
+UPDATED = "December 12, 2026"
+
 
 stats = {
-    "Points Per Game": 15.9,
-    "Rebounds Per Game": 3.3,
-    "Assists Per Game": 2.8,
-    "Minutes Per Game": 30.9
+    "Points Per Game": 17.4,
+    "Rebounds Per Game": 4.0,
+    "Assists Per Game": 2.5,
+    "Minutes Per Game": 31.6
 }
 
 shooting = {
-    "Field Goal Percentage": 40.3,
+    "Field Goal Percentage": 41.8,
     "Three-Point Percentage": 37.5,
-    "Free Throw Percentage": 80.8
+    "Free Throw Percentage": 83.3
 }
 
 points = stats["Points Per Game"]
 rebounds = stats["Rebounds Per Game"]
 assists = stats["Assists Per Game"]
 minutes = stats["Minutes Per Game"]
+
 
 TREY_IMAGE = (
     "https://images.sidearmdev.com/convert?type=webp&url="
@@ -751,35 +753,43 @@ with broadcast_tab:
 
     if st.button("🎙️ GENERATE BROADCASTING SCRIPT"):
 
-        script = f"""TONIGHT'S PLAYER SPOTLIGHT: {PLAYER}
+        script = f"""PLAYER SPOTLIGHT: {PLAYER}
 
+2026–27 SEASON SNAPSHOT — THROUGH {UPDATED}
 Through {GAMES} games this season, Trey is averaging
 {points} points, {rebounds} rebounds, and {assists} assists per game.
 
 He is also averaging {minutes} minutes per game.
 
-From the field, he is shooting {shooting['Field Goal Percentage']}%,
+SHOOTING PERFORMANCE:
+Trey is shooting {shooting['Field Goal Percentage']}% from the field,
 including {shooting['Three-Point Percentage']}% from three-point range.
 At the free-throw line, he is shooting {shooting['Free Throw Percentage']}%.
 
+LATEST PERFORMANCE: NORTHWESTERN — DECEMBER 12
+
+Michigan defeated Northwestern 90–74.
+Trey scored 20 points and grabbed a career-best 9 rebounds
+in 32 minutes. He shot 6-for-15 from the field,
+2-for-7 from three-point range, and a perfect 6-for-6
+from the free-throw line.
+
 THE STORY BEHIND THE NUMBERS:
 
-Scoring is a major part of Trey's statistical profile.
-He averages {points} points per game.
-
-Beyond scoring, he contributes through rebounding and playmaking,
-averaging {rebounds} rebounds and {assists} assists per game.
-
-His playing time provides additional context for his role.
+Trey's season averages show his scoring and his contributions
+beyond scoring. His performance against Northwestern is a strong
+example: he paired 20 points with a career-best 9 rebounds.
 
 THE EAGLES HILL TAKEAWAY:
 
 Basketball analytics is about more than displaying statistics.
-It is about understanding the numbers and communicating
-what they mean to the audience.
+It is about identifying meaningful performances, understanding
+what the numbers reveal, and communicating the story
+behind the game to the audience.
+
+ANALYZE. UNDERSTAND. TEACH. COMMUNICATE.
 
 This is Eagles Hill Sports Analytics and Broadcasting.
-
 TURNING BASKETBALL DATA INTO STORIES."""
 
         st.markdown("""
@@ -788,22 +798,19 @@ TURNING BASKETBALL DATA INTO STORIES."""
         </div>
         """, unsafe_allow_html=True)
 
-        
         st.markdown("### Your script — ready to read or copy:")
 
+        safe_script = html.escape(script)
         st.markdown(f"""
-        <div style="
-            background-color: #101C30;
-            border: 1px solid #FFCB05;
-            border-radius: 14px;
-            padding: 25px;
-            color: #FFFFFF;
-            font-size: 16px;
-            line-height: 1.8;
-            white-space: pre-wrap;
-            font-family: Arial, sans-serif;
-        ">{script}</div>
+        <div class="broadcast-script">{safe_script}</div>
         """, unsafe_allow_html=True)
+
+        st.download_button(
+            "⬇️ DOWNLOAD BROADCASTING SCRIPT",
+            data=script,
+            file_name="trey_mckenney_broadcasting_script.txt",
+            mime="text/plain"
+        )
 
 # --------------------------------------------------
 # DATA AND SOURCES
