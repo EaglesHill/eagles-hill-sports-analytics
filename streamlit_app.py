@@ -788,8 +788,22 @@ TURNING BASKETBALL DATA INTO STORIES."""
         </div>
         """, unsafe_allow_html=True)
 
+        
         st.markdown("### Your script — ready to read or copy:")
-        st.code(script, language=None)
+
+        st.markdown(f"""
+        <div style="
+            background-color: #101C30;
+            border: 1px solid #FFCB05;
+            border-radius: 14px;
+            padding: 25px;
+            color: #FFFFFF;
+            font-size: 16px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            font-family: Arial, sans-serif;
+        ">{script}</div>
+        """, unsafe_allow_html=True)
 
 # --------------------------------------------------
 # DATA AND SOURCES
