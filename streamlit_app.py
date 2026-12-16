@@ -250,6 +250,19 @@ div[data-testid="stTabs"] button[aria-selected="true"] {
 a {
     color: #00D9FF !important;
 }
+
+/* FIX PLOTLY CHART LABEL VISIBILITY */
+.js-plotly-plot .xtick text,
+.js-plotly-plot .ytick text,
+.js-plotly-plot .gtitle,
+.js-plotly-plot .xtitle,
+.js-plotly-plot .ytitle,
+.js-plotly-plot .legendtext {
+    fill: #FFFFFF !important;
+    color: #FFFFFF !important;
+}
+</style>
+""", unsafe_allow_html=True)
 </style>
 """, unsafe_allow_html=True)
 
