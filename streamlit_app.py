@@ -651,7 +651,8 @@ with analytics_tab:
         "Targets are proposed performance benchmarks, "
         "not official team goals."
     )
-     st.markdown(
+    
+    st.markdown(
         '<div class="section-title">INTERACTIVE STAT EXPLORER</div>',
         unsafe_allow_html=True
     )
