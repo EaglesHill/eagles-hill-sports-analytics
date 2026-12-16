@@ -600,55 +600,58 @@ with analytics_tab:
         "Points, rebounds, and assists use different statistical units."
     )
 
+   
     st.markdown(
-        '<div class="section-title">PLAYER PERFORMANCE PROFILE</div>',
+        '<div class="section-title">EAGLES HILL TARGET TRACKER</div>',
         unsafe_allow_html=True
     )
 
-    categories = [
-        "Scoring", "Rebounding", "Playmaking", "Playing Time"
-    ]
+    target_categories = ["Points", "Rebounds", "Assists", "Minutes"]
+    actual_values = [points, rebounds, assists, minutes]
+    target_values = [20, 5, 3, 32]
 
-    radar_values = [
-        points / 30 * 100,
-        rebounds / 15 * 100,
-        assists / 12 * 100,
-        minutes / 40 * 100
-    ]
+    target_chart = go.Figure()
 
-    radar = go.Figure(go.Scatterpolar(
-        r=radar_values + [radar_values[0]],
-        theta=categories + [categories[0]],
-        fill="toself",
-        fillcolor="rgba(0,217,255,0.20)",
-        line=dict(color="#00D9FF", width=3)
+    target_chart.add_trace(go.Bar(
+        name="Actual",
+        x=target_categories,
+        y=actual_values,
+        marker_color="#00D9FF"
     ))
 
-    radar.update_layout(
-        polar=dict(
-            bgcolor="rgba(8,20,36,0.8)",
-            radialaxis=dict(
-                visible=True,
-                range=[0, 100],
-                color="#A9C7DF",
-                gridcolor="rgba(0,217,255,0.25)"
-            ),
-            angularaxis=dict(color="white")
-        ),
+    target_chart.add_trace(go.Bar(
+        name="Target",
+        x=target_categories,
+        y=target_values,
+        marker_color="#FFCB05"
+    ))
+
+    target_chart.update_layout(
+        barmode="group",
         paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(8,20,36,0.8)",
         font=dict(color="white"),
-        height=430,
-        showlegend=False
+        height=400,
+        yaxis=dict(
+            title="Performance",
+            gridcolor="rgba(0,217,255,0.2)"
+        ),
+        xaxis=dict(
+            title="Performance Categories"
+        ),
+        legend=dict(
+            orientation="h",
+            y=1.12
+        )
     )
 
-    st.plotly_chart(radar, use_container_width=True)
+    st.plotly_chart(target_chart, use_container_width=True)
 
     st.caption(
-        "Radar values are scaled to category-specific display ranges. "
-        "They are not direct comparisons between statistical units."
+        "Targets are proposed performance benchmarks, "
+        "not official team goals."
     )
-
-    st.markdown(
+     st.markdown(
         '<div class="section-title">INTERACTIVE STAT EXPLORER</div>',
         unsafe_allow_html=True
     )
