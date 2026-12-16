@@ -1,43 +1,44 @@
-
 import streamlit as st
 import plotly.graph_objects as go
 import pandas as pd
 import html
 
 st.set_page_config(
-    page_title="Eagles Hill Sports Analytics & Broadcasting",
+    page_title="Eagles Hill | Sports Analytics & Broadcasting",
     page_icon="🏀",
-    layout="wide"
+    layout="wide",
 )
 
 # --------------------------------------------------
-# EAGLES HILL BRANDING AND PLAYER DATA
+# EAGLES HILL — EDITABLE PROJECT DATA
 # --------------------------------------------------
-
 PLAYER = "Trey McKenney"
 SEASON = "2026–27"
 GAMES = 12
 UPDATED = "December 12, 2026"
 
-
+# These are the saved figures supplied for this prototype.
+# Verify them against the official source before publishing updates.
 stats = {
     "Points Per Game": 17.4,
     "Rebounds Per Game": 4.0,
     "Assists Per Game": 2.5,
-    "Minutes Per Game": 31.6
+    "Minutes Per Game": 31.6,
 }
 
 shooting = {
     "Field Goal Percentage": 41.8,
     "Three-Point Percentage": 37.5,
-    "Free Throw Percentage": 83.3
+    "Free Throw Percentage": 83.3,
 }
 
-points = stats["Points Per Game"]
-rebounds = stats["Rebounds Per Game"]
-assists = stats["Assists Per Game"]
-minutes = stats["Minutes Per Game"]
-
+# Proposed Eagles Hill comparison benchmarks, not official team goals.
+targets = {
+    "Points": 20.0,
+    "Rebounds": 5.0,
+    "Assists": 3.0,
+    "Minutes": 32.0,
+}
 
 TREY_IMAGE = (
     "https://images.sidearmdev.com/convert?type=webp&url="
@@ -45,297 +46,365 @@ TREY_IMAGE = (
     "%2Fmgoblue.com%2Fimages%2F2026%2F3%2F5%2FUSATSI_28264028.jpg"
 )
 
+OFFICIAL_STATS_URL = "https://mgoblue.com/sports/mens-basketball/stats/2026-27"
+YOUTUBE_URL = "https://www.youtube.com/@Eagles_Hill"
+WEBSITE_URL = "https://eagleshillsports.com"
+
+points = stats["Points Per Game"]
+rebounds = stats["Rebounds Per Game"]
+assists = stats["Assists Per Game"]
+minutes = stats["Minutes Per Game"]
+
 # --------------------------------------------------
 # DESIGN SYSTEM
 # --------------------------------------------------
+st.markdown(
+    """
+    <style>
+    :root {
+        --navy: #071426;
+        --navy-card: #10243B;
+        --navy-deep: #091827;
+        --maize: #FFCB05;
+        --cyan: #38BDF8;
+        --white: #F4F7FB;
+        --muted: #B7C9DA;
+        --line: rgba(56, 189, 248, 0.35);
+    }
 
-st.markdown("""
-<style>
-.stApp {
-    background:
-        radial-gradient(circle at 85% 5%, #142c4c 0%, transparent 32%),
-        linear-gradient(145deg, #050b16, #0a1424 55%, #07101d);
-    color: #F4F7FB;
-}
+    .stApp {
+        background:
+            radial-gradient(circle at 88% 3%, rgba(22, 68, 108, 0.42), transparent 30%),
+            linear-gradient(145deg, #050B16 0%, #0A1728 58%, #07111F 100%);
+        color: var(--white);
+    }
 
-.block-container {
-    max-width: 1350px;
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-}
+    .block-container {
+        max-width: 1380px;
+        padding-top: 2.2rem;
+        padding-bottom: 2.5rem;
+    }
 
-h1, h2, h3, h4 {
-    color: #FFFFFF !important;
-}
+    h1, h2, h3, h4 {
+        color: #FFFFFF !important;
+    }
 
-p, label, span {
-    color: #E5EDF7;
-}
+    p, label, li {
+        color: #E5EDF7;
+    }
 
-.brand-header {
-    background: linear-gradient(120deg, #10233d, #091525);
-    border: 1px solid rgba(0,217,255,0.5);
-    border-radius: 20px;
-    padding: 28px;
-    margin-bottom: 22px;
-    box-shadow: 0 0 28px rgba(0,217,255,0.13);
-}
+    [data-testid="stCaptionContainer"] p {
+        color: var(--muted) !important;
+    }
 
-.brand-row {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
+    .brand-header {
+        background: linear-gradient(120deg, rgba(16, 35, 61, 0.98), rgba(7, 17, 31, 0.98));
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 26px 30px;
+        margin: 8px 0 22px 0;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22), 0 0 25px rgba(56, 189, 248, 0.08);
+    }
 
-.brand-logo {
-    min-width: 82px;
-    height: 82px;
-    border-radius: 50%;
-    border: 3px solid #00D9FF;
-    background: linear-gradient(145deg, #142e4d, #07111f);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    box-shadow: 0 0 20px rgba(0,217,255,0.35);
-}
+    .brand-name {
+        color: var(--maize);
+        font-size: clamp(30px, 4vw, 43px);
+        line-height: 1.05;
+        font-weight: 950;
+        letter-spacing: 2.2px;
+        margin: 0;
+    }
 
-.logo-ball {
-    font-size: 31px;
-    line-height: 1.1;
-}
+    .brand-subtitle {
+        color: var(--cyan);
+        font-size: 13px;
+        font-weight: 850;
+        letter-spacing: 2.4px;
+        margin-top: 9px;
+    }
 
-.logo-letters {
-    color: #FFCB05;
-    font-weight: 900;
-    font-size: 15px;
-    letter-spacing: 2px;
-}
+    .brand-tagline {
+        color: #FFFFFF;
+        font-size: clamp(17px, 2.2vw, 22px);
+        font-weight: 850;
+        letter-spacing: 1.2px;
+        margin-top: 22px;
+    }
 
-.brand-name {
-    color: #FFCB05;
-    font-size: 34px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
+    .brand-motto {
+        color: #B8D3E8;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 2px;
+        margin-top: 7px;
+    }
 
-.brand-subtitle {
-    color: #00D9FF;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 3px;
-}
+    .eyebrow {
+        color: var(--cyan);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 2.3px;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+    }
 
-.brand-tagline {
-    color: #FFFFFF;
-    font-size: 19px;
-    margin-top: 17px;
-    font-weight: 700;
-}
+    .section-title {
+        color: var(--cyan);
+        font-size: 21px;
+        font-weight: 900;
+        letter-spacing: 1.7px;
+        margin: 22px 0 13px 0;
+        text-transform: uppercase;
+    }
 
-.brand-motto {
-    color: #A9C7DF;
-    font-size: 13px;
-    letter-spacing: 2px;
-    margin-top: 8px;
-}
+    .section-subtitle {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.65;
+        margin-top: -5px;
+        margin-bottom: 14px;
+    }
 
-.section-title {
-    color: #00D9FF;
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    margin-top: 20px;
-    margin-bottom: 14px;
-}
+    .info-card {
+        background: linear-gradient(135deg, rgba(20, 44, 73, 0.96), rgba(9, 23, 40, 0.98));
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--cyan);
+        border-radius: 15px;
+        padding: 20px 22px;
+        margin: 10px 0 14px 0;
+        line-height: 1.75;
+        color: #EAF3FC;
+    }
 
-.stat-card {
-    background: linear-gradient(145deg, #142944, #0b1728);
-    border: 1px solid rgba(0,217,255,0.4);
-    border-radius: 15px;
-    padding: 20px 12px;
-    text-align: center;
-    min-height: 120px;
-    box-shadow: 0 0 16px rgba(0,217,255,0.10);
-}
+    .info-heading {
+        color: var(--maize);
+        font-size: 16px;
+        font-weight: 900;
+        letter-spacing: 1.1px;
+        margin-bottom: 7px;
+    }
 
-.stat-label {
-    color: #A9C7DF;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
+    .highlight {
+        color: var(--cyan);
+        font-weight: 850;
+    }
 
-.stat-number {
-    color: #FFCB05;
-    font-size: 33px;
-    font-weight: 900;
-    margin-top: 8px;
-}
+    .stat-card {
+        background: linear-gradient(145deg, #142944, #0B1728);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 19px 12px;
+        text-align: center;
+        min-height: 118px;
+        box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+    }
 
-.info-card {
-    background: linear-gradient(135deg, #142c49, #0b1728);
-    border: 1px solid rgba(0,217,255,0.45);
-    border-left: 5px solid #00D9FF;
-    border-radius: 13px;
-    padding: 20px;
-    margin: 12px 0;
-    line-height: 1.7;
-}
+    .stat-label {
+        color: #B8D3E8;
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
 
-.info-heading {
-    color: #FFCB05;
-    font-size: 18px;
-    font-weight: 900;
-    letter-spacing: 1px;
-}
+    .stat-number {
+        color: var(--maize);
+        font-size: clamp(26px, 3vw, 34px);
+        font-weight: 950;
+        margin-top: 8px;
+        line-height: 1.15;
+    }
 
-.highlight {
-    color: #00D9FF;
-    font-weight: 800;
-}
+    .stat-note {
+        color: #B8D3E8;
+        font-size: 11px;
+        margin-top: 7px;
+    }
 
-.broadcast-card {
-    background: linear-gradient(135deg, #142c49, #0b1728);
-    border: 1px solid #FFCB05;
-    border-radius: 15px;
-    padding: 24px;
-    margin: 12px 0;
-}
+    .pillar-card {
+        background: linear-gradient(145deg, #142944, #0B1728);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 14px;
+        min-height: 145px;
+        height: 100%;
+    }
 
-.broadcast-script {
-    background: #091525;
-    border: 2px solid #00D9FF;
-    border-left: 6px solid #FFCB05;
-    border-radius: 14px;
-    padding: 25px;
-    color: white;
-    font-size: 16px;
-    line-height: 1.9;
-    white-space: pre-wrap;
-}
+    .pillar-number {
+        color: var(--cyan);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 1px;
+    }
 
-.footer {
-    text-align: center;
-    color: #8BA7C1;
-    padding: 25px;
-    font-size: 13px;
-    letter-spacing: 1px;
-}
+    .pillar-title {
+        color: var(--maize);
+        font-size: 16px;
+        font-weight: 900;
+        margin: 8px 0;
+        letter-spacing: 0.6px;
+    }
 
-div[data-testid="stTabs"] button {
-    color: #E5EDF7 !important;
-    font-weight: 800 !important;
-}
+    .pillar-copy {
+        color: #DCE8F3;
+        font-size: 13px;
+        line-height: 1.55;
+    }
 
-div[data-testid="stTabs"] button[aria-selected="true"] {
-    color: #FFCB05 !important;
-    border-bottom-color: #00D9FF !important;
-}
+    .broadcast-card {
+        background: linear-gradient(135deg, #142C49, #0B1728);
+        border: 1px solid rgba(255, 203, 5, 0.7);
+        border-radius: 15px;
+        padding: 22px;
+        margin: 12px 0;
+        line-height: 1.7;
+    }
 
-.stButton > button {
-    background: linear-gradient(135deg, #FFCB05, #F5A623) !important;
-    color: #07111F !important;
-    border: 1px solid #FFCB05 !important;
-    border-radius: 10px !important;
-    font-weight: 900 !important;
-    min-height: 46px;
-}
+    .broadcast-script {
+        background: #081522;
+        border: 1px solid var(--cyan);
+        border-left: 5px solid var(--maize);
+        border-radius: 13px;
+        padding: 22px;
+        color: #F4F7FB;
+        line-height: 1.85;
+    }
 
-.stButton > button p {
-    color: #07111F !important;
-    font-weight: 900 !important;
-}
+    .footer {
+        text-align: center;
+        color: #A9BED1;
+        padding: 22px 10px 8px 10px;
+        font-size: 12px;
+        line-height: 1.9;
+        letter-spacing: 0.6px;
+    }
 
-a {
-    color: #00D9FF !important;
-}
+    div[data-testid="stTabs"] button {
+        color: #E5EDF7 !important;
+        font-weight: 850 !important;
+        font-size: 13px !important;
+    }
 
-/* FIX PLOTLY CHART LABEL VISIBILITY */
-.js-plotly-plot .xtick text,
-.js-plotly-plot .ytick text,
-.js-plotly-plot .gtitle,
-.js-plotly-plot .xtitle,
-.js-plotly-plot .ytitle,
-.js-plotly-plot .legendtext {
-    fill: #FFFFFF !important;
-    color: #FFFFFF !important;
-}
-</style>
-""", unsafe_allow_html=True)
+    div[data-testid="stTabs"] button[aria-selected="true"] {
+        color: var(--maize) !important;
+        border-bottom-color: var(--cyan) !important;
+    }
+
+    .stButton > button {
+        background: linear-gradient(135deg, #FFCB05, #F5A623) !important;
+        color: #07111F !important;
+        border: 1px solid #FFCB05 !important;
+        border-radius: 10px !important;
+        font-weight: 900 !important;
+        min-height: 46px;
+    }
+
+    .stButton > button p {
+        color: #07111F !important;
+        font-weight: 900 !important;
+    }
+
+    a {
+        color: var(--cyan) !important;
+    }
+
+    .stProgress > div > div > div > div {
+        background-color: var(--cyan);
+    }
+
+    /* Keep Plotly labels readable on the dark background. */
+    .js-plotly-plot .xtick text,
+    .js-plotly-plot .ytick text,
+    .js-plotly-plot .gtitle,
+    .js-plotly-plot .xtitle,
+    .js-plotly-plot .ytitle,
+    .js-plotly-plot .legendtext {
+        fill: #FFFFFF !important;
+        color: #FFFFFF !important;
+    }
+
+    @media (max-width: 700px) {
+        .block-container {
+            padding-left: 1rem;
+            padding-right: 1rem;
+            padding-top: 1.2rem;
+        }
+        .brand-header {
+            padding: 20px;
+        }
+        .brand-subtitle {
+            letter-spacing: 1.2px;
+        }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 # --------------------------------------------------
-# 
-# BRAND HEADER AND LOGO
+# HEADER
 # --------------------------------------------------
-
-logo_col, title_col = st.columns([1.5, 4], vertical_alignment="center")
+logo_col, title_col = st.columns([1, 4], vertical_alignment="center")
 
 with logo_col:
-    st.image("Eagles Hill Sports Logo.png", width=200)
+    try:
+        st.image("Eagles Hill Sports Logo.png", width=175)
+    except Exception:
+        st.markdown(
+            '<div class="stat-card"><div class="stat-number">EH</div>'
+            '<div class="stat-label">EAGLES HILL</div></div>',
+            unsafe_allow_html=True,
+        )
 
 with title_col:
-    st.markdown("""
-    <div class="brand-name">EAGLES HILL</div>
-    <div class="brand-subtitle">
-        SPORTS ANALYTICS &amp; BROADCASTING
-    </div>
-    """, unsafe_allow_html=True)
-
-st.markdown("""
-<div class="brand-tagline">
-    TURNING BASKETBALL DATA INTO STORIES
-</div>
-<div class="brand-motto">
-    ANALYZE. &nbsp; UNDERSTAND. &nbsp; TEACH. &nbsp; COMMUNICATE.
-</div>
-""", unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div class="brand-header">
+            <div class="brand-name">EAGLES HILL</div>
+            <div class="brand-subtitle">SPORTS ANALYTICS &amp; BROADCASTING</div>
+            <div class="brand-tagline">TURNING BASKETBALL DATA INTO STORIES</div>
+            <div class="brand-motto">ANALYZE. &nbsp; UNDERSTAND. &nbsp; TEACH. &nbsp; COMMUNICATE.</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 # --------------------------------------------------
-# MAIN NAVIGATION
+# NAVIGATION
 # --------------------------------------------------
-
-# --------------------------------------------------
-# MAIN NAVIGATION
-# --------------------------------------------------
-
-home_tab, about_tab, analytics_tab, broadcast_tab, data_tab = st.tabs([
-    "🏠 HOME",
-    "⚡ ABOUT EAGLES HILL",
-    "📊 PLAYER ANALYTICS",
-    "🎙️ BROADCASTER'S CORNER",
-    "📡 DATA & SOURCES"
-])
+home_tab, about_tab, analytics_tab, broadcast_tab, data_tab = st.tabs(
+    [
+        "🏠 HOME",
+        "⚡ ABOUT EAGLES HILL",
+        "📊 PLAYER ANALYTICS",
+        "🎙️ BROADCASTER'S CORNER",
+        "📡 DATA & SOURCES",
+    ]
+)
 
 # --------------------------------------------------
 # HOME
 # --------------------------------------------------
-
 with home_tab:
-
+    st.markdown('<div class="eyebrow">WELCOME</div>', unsafe_allow_html=True)
+    st.title("Basketball insight. Clear storytelling.")
     st.markdown(
-        '<div class="section-title">WELCOME TO EAGLES HILL</div>',
-        unsafe_allow_html=True
+        """
+        <div class="info-card">
+            <div class="info-heading">SPORTS. DATA. TECHNOLOGY. STORYTELLING.</div>
+            Eagles Hill Sports Analytics and Broadcasting explores how
+            statistics, Python programming, and data visualization can help
+            audiences understand basketball beyond the scoreboard.
+            <br><br>
+            This prototype brings player statistics to life through
+            performance metrics, visual explanations, and broadcasting.
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.markdown("""
-    <div class="info-card">
-        <div class="info-heading">SPORTS. DATA. TECHNOLOGY. STORYTELLING.</div>
-        Eagles Hill Sports Analytics and Broadcasting explores how
-        statistics, Python programming, and data visualization can
-        help audiences understand basketball beyond the scoreboard.
-        <br><br>
-        Our prototype brings player statistics to life through
-        interactive charts, meaningful insights, and broadcasting.
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.markdown(
-        '<div class="section-title">FEATURED PLAYER SPOTLIGHT</div>',
-        unsafe_allow_html=True
-    )
-
-    image_col, profile_col = st.columns([1, 1.5])
+    st.markdown('<div class="section-title">FEATURED PLAYER SPOTLIGHT</div>', unsafe_allow_html=True)
+    image_col, profile_col = st.columns([1, 1.55], vertical_alignment="center")
 
     with image_col:
         st.image(TREY_IMAGE, use_container_width=True)
@@ -343,571 +412,441 @@ with home_tab:
 
     with profile_col:
         st.markdown(
-            '<h1 style="color:#FFCB05 !important;">Trey McKenney</h1>',
-            unsafe_allow_html=True
+            '<div class="eyebrow">PLAYER PERFORMANCE DASHBOARD</div>',
+            unsafe_allow_html=True,
         )
         st.markdown(
-            '<h3 style="color:#00D9FF !important;">'
-            'PLAYER PERFORMANCE DASHBOARD</h3>',
-            unsafe_allow_html=True
+            '<h1 style="color:#FFCB05 !important; margin-top:0;">Trey McKenney</h1>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            "Explore scoring, rebounding, playmaking, shooting, and playing time "
+            "through one player-focused statistical snapshot."
+        )
+        st.markdown(
+            f"""
+            <div class="info-card">
+                <b class="highlight">SEASON:</b> {SEASON}<br>
+                <b class="highlight">GAMES REPRESENTED:</b> {GAMES}<br>
+                <b class="highlight">STATISTICS THROUGH:</b> {UPDATED}<br>
+                <b class="highlight">DATA PROVIDER:</b> University of Michigan Athletics
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
-        st.write(
-            "Explore Trey's performance through scoring, rebounding, "
-            "playmaking, shooting, and playing time."
-        )
-
-        st.markdown(f"""
-        <div class="info-card">
-            <b class="highlight">SEASON:</b> {SEASON}<br>
-            <b class="highlight">GAMES:</b> {GAMES}<br>
-            <b class="highlight">LAST UPDATED:</b> {UPDATED}<br>
-            <b class="highlight">DATA SOURCE:</b> University of Michigan Athletics
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.markdown(
-        '<div class="section-title">THE PROJECT IN FOUR WORDS</div>',
-        unsafe_allow_html=True
-    )
-
-    cols = st.columns(4)
+    st.markdown('<div class="section-title">THE EAGLES HILL METHOD</div>', unsafe_allow_html=True)
     pillars = [
-        ("01", "ANALYZE", "Study basketball statistics."),
-        ("02", "UNDERSTAND", "Find meaning in the data."),
-        ("03", "TEACH", "Make analytics easier to learn."),
-        ("04", "COMMUNICATE", "Turn insights into stories.")
+        ("01", "ANALYZE", "Study basketball statistics and performance."),
+        ("02", "UNDERSTAND", "Find context and meaning in the numbers."),
+        ("03", "TEACH", "Make sports analytics easier to learn."),
+        ("04", "COMMUNICATE", "Turn insights into clear stories."),
     ]
-
+    cols = st.columns(4)
     for col, (number, heading, description) in zip(cols, pillars):
         with col:
-            st.markdown(f"""
-            <div class="stat-card">
-                <div class="highlight">{number}</div>
-                <div class="info-heading">{heading}</div>
-                <p>{description}</p>
+            st.markdown(
+                f"""
+                <div class="pillar-card">
+                    <div class="pillar-number">{number}</div>
+                    <div class="pillar-title">{heading}</div>
+                    <div class="pillar-copy">{description}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    st.markdown('<div class="section-title">EXPLORE THE PLATFORM</div>', unsafe_allow_html=True)
+    left, right = st.columns(2)
+    with left:
+        st.markdown(
+            """
+            <div class="info-card">
+                <div class="info-heading">PLAYER ANALYTICS</div>
+                Explore season averages, shooting percentages, performance
+                comparisons, and automatically generated statistical observations.
             </div>
-            """, unsafe_allow_html=True)
+            """,
+            unsafe_allow_html=True,
+        )
+    with right:
+        st.markdown(
+            """
+            <div class="info-card">
+                <div class="info-heading">BROADCASTER'S CORNER</div>
+                Turn player statistics and a featured game recap into a
+                structured basketball presentation.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 # --------------------------------------------------
 # ABOUT EAGLES HILL
 # --------------------------------------------------
-
 with about_tab:
-
+    st.markdown('<div class="eyebrow">WHO WE ARE</div>', unsafe_allow_html=True)
+    st.title("About Eagles Hill")
     st.markdown(
-        '<div class="section-title">ABOUT EAGLES HILL</div>',
-        unsafe_allow_html=True
+        """
+        <div class="info-card">
+            Eagles Hill Sports Analytics and Broadcasting is a project built
+            around the connection between basketball, technology, data,
+            education, and storytelling.
+            <br><br>
+            We believe statistics become more powerful when people can
+            understand what they mean and communicate the story behind them.
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.markdown("""
-    <div class="info-card">
-        Eagles Hill Sports Analytics and Broadcasting is a project
-        built around the connection between basketball, technology,
-        data, education, and storytelling.
-        <br><br>
-        We believe statistics become more powerful when people can
-        understand what they mean and communicate the story behind them.
-    </div>
-    """, unsafe_allow_html=True)
-
-    mission_tab, approach_tab, vision_tab = st.tabs([
-        "🎯 OUR MISSION",
-        "💻 OUR APPROACH",
-        "🚀 OUR VISION"
-    ])
+    mission_tab, approach_tab, vision_tab = st.tabs(
+        ["🎯 OUR MISSION", "💻 OUR APPROACH", "🚀 OUR VISION"]
+    )
 
     with mission_tab:
-        st.markdown("""
-        <div class="info-card">
-            <div class="info-heading">OUR MISSION</div>
-            To use the power of sports analytics, data visualization,
-            and storytelling to make basketball statistics easier
-            to understand, inform audiences, and connect fans with
-            the game beyond the numbers.
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            """
+            <div class="info-card">
+                <div class="info-heading">OUR MISSION</div>
+                To use sports analytics, data visualization, and storytelling
+                to make basketball statistics easier to understand, inform
+                audiences, and connect fans with the game beyond the numbers.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     with approach_tab:
-        st.markdown("""
-        <div class="info-card">
-            <div class="info-heading">OUR APPROACH</div>
-            We combine Python programming, statistical analysis,
-            data visualization, and sports broadcasting to transform
-            basketball data into meaningful insights and compelling stories.
-            <br><br>
-            Analytics should not just display numbers.
-            It should help explain what those numbers mean.
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            """
+            <div class="info-card">
+                <div class="info-heading">OUR APPROACH</div>
+                We combine Python programming, statistical analysis,
+                data visualization, and sports broadcasting to transform
+                basketball data into meaningful insights and compelling stories.
+                <br><br>
+                Analytics should not just display numbers. It should help
+                explain what those numbers mean.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     with vision_tab:
-        st.markdown("""
-        <div class="info-card">
-            <div class="info-heading">OUR VISION</div>
-            To build an accessible sports analytics and broadcasting
-            platform that connects basketball fans, students, and
-            the sports community through interactive data,
-            player analysis, education, and storytelling.
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            """
+            <div class="info-card">
+                <div class="info-heading">OUR VISION</div>
+                To build an accessible sports analytics and broadcasting
+                platform that connects basketball fans, students, and the
+                sports community through interactive data, player analysis,
+                education, and storytelling.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
+    st.markdown('<div class="section-title">OUR FOUNDATION</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-title">OUR FOUNDATION</div>',
-        unsafe_allow_html=True
+        """
+        <div class="info-card">
+            <div class="info-heading">FROM NUMBERS TO KNOWLEDGE</div>
+            <b class="highlight">PYTHON:</b> Organizing and analyzing data.<br>
+            <b class="highlight">STATISTICS:</b> Understanding performance.<br>
+            <b class="highlight">VISUALIZATION:</b> Making information visible.<br>
+            <b class="highlight">BROADCASTING:</b> Communicating the story.
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
-
-    st.markdown("""
-    <div class="info-card">
-        <div class="info-heading">FROM NUMBERS TO KNOWLEDGE</div>
-        <span class="highlight">Python:</span> Organizing and analyzing data.<br>
-        <span class="highlight">Statistics:</span> Understanding performance.<br>
-        <span class="highlight">Visualization:</span> Making information visible.<br>
-        <span class="highlight">Broadcasting:</span> Communicating the story.
-    </div>
-    """, unsafe_allow_html=True)
 
 # --------------------------------------------------
 # PLAYER ANALYTICS
 # --------------------------------------------------
-
 with analytics_tab:
-
-    st.markdown(
-        '<div class="section-title">TREY McKENNEY | PLAYER ANALYTICS</div>',
-        unsafe_allow_html=True
-    )
-
-    st.caption(
-        f"{SEASON} season | {GAMES} games | Statistics through {UPDATED}"
-    )
-
-    st.image(TREY_IMAGE, width=250)
+    st.markdown('<div class="eyebrow">PLAYER PERFORMANCE</div>', unsafe_allow_html=True)
+    st.title("Trey McKenney | Player Analytics")
+    st.caption(f"{SEASON} season snapshot · {GAMES} games represented · Through {UPDATED}")
+    st.image(TREY_IMAGE, width=220)
     st.caption("Trey McKenney | Michigan Wolverines")
 
-    st.markdown(
-        '<div class="section-title">KEY PERFORMANCE METRICS</div>',
-        unsafe_allow_html=True
-    )
-
+    st.markdown('<div class="section-title">KEY PERFORMANCE METRICS</div>', unsafe_allow_html=True)
     cols = st.columns(4)
-
     for col, (label, value) in zip(cols, stats.items()):
         with col:
-            st.markdown(f"""
-            <div class="stat-card">
-                <div class="stat-label">{label.upper()}</div>
-                <div class="stat-number">{value}</div>
-            </div>
-            """, unsafe_allow_html=True)
-
-    st.markdown(
-        '<div class="section-title">SHOOTING PERFORMANCE</div>',
-        unsafe_allow_html=True
-    )
-
-    cols = st.columns(3)
-
-    for col, (label, value) in zip(cols, shooting.items()):
-        with col:
-            st.markdown(f"""
-            <div class="stat-card">
-                <div class="stat-label">{label.upper()}</div>
-                <div class="stat-number">{value}%</div>
-            </div>
-            """, unsafe_allow_html=True)
-
-    st.markdown(
-        '<div class="section-title">PERFORMANCE GAUGES</div>',
-        unsafe_allow_html=True
-    )
-
-    gauge_data = [
-        ("SCORING", points, 30, "PPG"),
-        ("REBOUNDING", rebounds, 15, "RPG"),
-        ("PLAYMAKING", assists, 12, "APG")
-    ]
-
-    cols = st.columns(3)
-
-    for col, (label, value, maximum, unit) in zip(cols, gauge_data):
-        with col:
-            gauge = go.Figure(go.Indicator(
-                mode="gauge+number",
-                value=value,
-                number={
-                    "font": {"color": "#FFCB05", "size": 28},
-                    "suffix": f" {unit}"
-                },
-                title={
-                    "text": label,
-                    "font": {"color": "#00D9FF", "size": 16}
-                },
-                gauge={
-                    "axis": {
-                        "range": [0, maximum],
-                        "tickcolor": "#A9C7DF"
-                    },
-                    "bar": {"color": "#FFCB05"},
-                    "bgcolor": "#10243A",
-                    "bordercolor": "#00D9FF",
-                    "steps": [
-                        {"range": [0, maximum * 0.33], "color": "#142944"},
-                        {"range": [maximum * 0.33, maximum * 0.66],
-                         "color": "#1B3856"},
-                        {"range": [maximum * 0.66, maximum],
-                         "color": "#244765"}
-                    ]
-                }
-            ))
-
-            gauge.update_layout(
-                height=250,
-                paper_bgcolor="rgba(0,0,0,0)",
-                font_color="white",
-                margin=dict(l=15, r=15, t=45, b=10)
+            col.markdown(
+                f"""
+                <div class="stat-card">
+                    <div class="stat-label">{label}</div>
+                    <div class="stat-number">{value:.1f}</div>
+                    <div class="stat-note">PER GAME</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
 
-            st.plotly_chart(gauge, use_container_width=True)
+    st.markdown('<div class="section-title">SHOOTING PERFORMANCE</div>', unsafe_allow_html=True)
+    cols = st.columns(3)
+    for col, (label, value) in zip(cols, shooting.items()):
+        with col:
+            col.markdown(
+                f"""
+                <div class="stat-card">
+                    <div class="stat-label">{label}</div>
+                    <div class="stat-number">{value:.1f}%</div>
+                    <div class="stat-note">SEASON PERCENTAGE</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
+    st.markdown('<div class="section-title">PERFORMANCE PROFILE</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-title">STATISTICAL BREAKDOWN</div>',
-        unsafe_allow_html=True
+        '<div class="section-subtitle">A side-by-side view of three per-game contributions. '
+        'Each category keeps its own unit; bar heights should not be read as a direct ranking '
+        'of overall player value.</div>',
+        unsafe_allow_html=True,
     )
-
-    chart_data = pd.DataFrame({
-        "Statistic": ["Points", "Rebounds", "Assists"],
-        "Average": [points, rebounds, assists]
-    })
-
-    bar = go.Figure(go.Bar(
-        x=chart_data["Statistic"],
-        y=chart_data["Average"],
-        marker=dict(
-            color=["#FFCB05", "#00D9FF", "#7C83FD"],
-            line=dict(color="#FFFFFF", width=1)
-        ),
-        text=chart_data["Average"],
-        textposition="outside",
-        textfont=dict(color="white", size=15)
-    ))
-
-    bar.update_layout(
-        title={
-            "text": "PLAYER STATISTICAL PROFILE",
-            "font": {"color": "#00D9FF", "size": 20}
-        },
-        xaxis=dict(title="Performance Category", color="white"),
-        yaxis=dict(
-            title="Average Per Game",
-            color="white",
-            gridcolor="rgba(255,255,255,0.12)"
-        ),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(8,20,36,0.8)",
-        font=dict(color="white"),
-        height=400
-    )
-
-    st.plotly_chart(bar, use_container_width=True)
-
-    st.caption(
-        "Points, rebounds, and assists use different statistical units."
-    )
-
-   
-    st.markdown(
-        '<div class="section-title">EAGLES HILL TARGET TRACKER</div>',
-        unsafe_allow_html=True
-    )
-
-    target_categories = ["Points", "Rebounds", "Assists", "Minutes"]
-    actual_values = [points, rebounds, assists, minutes]
-    target_values = [20, 5, 3, 32]
-
-    target_chart = go.Figure()
-
-    target_chart.add_trace(go.Bar(
-        name="Actual",
-        x=target_categories,
-        y=actual_values,
-        marker_color="#00D9FF"
-    ))
-
-    target_chart.add_trace(go.Bar(
-        name="Target",
-        x=target_categories,
-        y=target_values,
-        marker_color="#FFCB05"
-    ))
-
-    target_chart.update_layout(
-        barmode="group",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(8,20,36,0.8)",
-        font=dict(color="white"),
-        height=400,
-        yaxis=dict(
-            title="Performance",
-            gridcolor="rgba(0,217,255,0.2)"
-        ),
-        xaxis=dict(
-            title="Performance Categories"
-        ),
-        legend=dict(
-            orientation="h",
-            y=1.12
+    profile = go.Figure(
+        go.Bar(
+            x=["Points", "Rebounds", "Assists"],
+            y=[points, rebounds, assists],
+            marker=dict(
+                color=["#FFCB05", "#38BDF8", "#8B91FF"],
+                line=dict(color="#FFFFFF", width=1),
+            ),
+            text=[f"{points:.1f}", f"{rebounds:.1f}", f"{assists:.1f}"],
+            textposition="outside",
+            textfont=dict(color="white", size=15),
         )
     )
-
-    st.plotly_chart(target_chart, use_container_width=True)
-
-    st.caption(
-        "Targets are proposed performance benchmarks, "
-        "not official team goals."
-    )
-    
-    st.markdown(
-        '<div class="section-title">INTERACTIVE STAT EXPLORER</div>',
-        unsafe_allow_html=True
-    )
-
-    all_stats = {**stats, **shooting}
-
-    selected = st.selectbox(
-        "Choose a statistic to explore:",
-        list(all_stats.keys())
-    )
-
-    value = all_stats[selected]
-    display_value = f"{value}%" if "Percentage" in selected else str(value)
-
-    st.markdown(f"""
-    <div class="stat-card">
-        <div class="stat-label">SELECTED PERFORMANCE METRIC</div>
-        <div class="stat-number">{display_value}</div>
-        <p>{selected}</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.markdown(
-        '<div class="section-title">AUTOMATED PERFORMANCE INSIGHTS</div>',
-        unsafe_allow_html=True
-    )
-
-    insights = [
-        ("SCORING INSIGHT",
-         f"Trey is averaging {points} points per game."),
-        ("REBOUNDING INSIGHT",
-         f"Trey is averaging {rebounds} rebounds per game."),
-        ("PLAYMAKING INSIGHT",
-         f"Trey is averaging {assists} assists per game."),
-        ("SHOOTING INSIGHT",
-         f"Trey is shooting {shooting['Three-Point Percentage']}% "
-         "from three-point range."),
-        ("PLAYING TIME INSIGHT",
-         f"Trey is averaging {minutes} minutes per game.")
-    ]
-
-    for heading, message in insights:
-        st.markdown(f"""
-        <div class="info-card">
-            <div class="info-heading">{heading}</div>
-            {message}
-        </div>
-        """, unsafe_allow_html=True)
-
-  
-    st.markdown(
-        '<div class="section-title">GAME-BY-GAME PERFORMANCE</div>',
-        unsafe_allow_html=True
-    )
-
-    game_log = pd.DataFrame({
-        "Game": [f"Game {i}" for i in range(1, 13)],
-        "Points": [17, 22, 15, 14, 22, 10, 16, 18, 8, 17, 30, 20],
-        "Rebounds": [4, 3, 5, 5, 6, 2, 3, 2, 2, 1, 6, 9],
-        "Assists": [2, 1, 4, 5, 3, 3, 0, 5, 3, 2, 0, 2]
-    })
-
-   
-   
-    futuristic_html = game_log.to_html(
-        index=False,
-        classes="futuristic-table",
-        border=0
-    )
-
-    st.markdown(
-        """
-        <style>
-        .futuristic-table {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: #091827;
-            color: #EAF6FF;
-            font-family: Arial, sans-serif;
-            text-align: center;
-        }
-
-        .futuristic-table th {
-            background-color: #102A43;
-            color: #FFCB05;
-            padding: 15px;
-            border-bottom: 2px solid #00D9FF;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .futuristic-table td {
-            background-color: #091827;
-            color: #EAF6FF;
-            padding: 13px;
-            border: 1px solid #164B68;
-        }
-
-        .futuristic-table tbody tr:hover td {
-            background-color: #173B58;
-            color: #FFCB05;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True
-    )
-
-    st.markdown(futuristic_html, unsafe_allow_html=True)
-
-
-
-    st.markdown(
-        '<div class="section-title">GAME-BY-GAME PERFORMANCE TRENDS</div>',
-        unsafe_allow_html=True
-    )
-
-    trend = go.Figure()
-
-    trend.add_trace(go.Scatter(
-        x=game_log["Game"], y=game_log["Points"],
-        mode="lines+markers", name="Points",
-        line=dict(color="#FFCB05", width=3)
-    ))
-
-    trend.add_trace(go.Scatter(
-        x=game_log["Game"], y=game_log["Rebounds"],
-        mode="lines+markers", name="Rebounds",
-        line=dict(color="#00D9FF", width=3)
-    ))
-
-    trend.add_trace(go.Scatter(
-        x=game_log["Game"], y=game_log["Assists"],
-        mode="lines+markers", name="Assists",
-        line=dict(color="#7C83FD", width=3)
-    ))
-
-    trend.update_layout(
-        title={"text": "12-GAME PERFORMANCE TRENDS",
-               "font": {"color": "#00D9FF", "size": 20}},
-        xaxis=dict(title="Game", color="white"),
-        yaxis=dict(title="Statistical Total", color="white",
-                   gridcolor="rgba(255,255,255,0.12)"),
+    profile.update_layout(
+        title=dict(text="AVERAGES PER GAME", font=dict(color="#38BDF8", size=19)),
+        xaxis=dict(title="Statistical category", color="white"),
+        yaxis=dict(title="Average", color="white", gridcolor="rgba(255,255,255,0.12)"),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(8,20,36,0.8)",
         font=dict(color="white"),
-        height=420,
-        legend=dict(font=dict(color="white"))
+        height=370,
+        margin=dict(t=65, b=45, l=35, r=20),
     )
+    st.plotly_chart(profile, use_container_width=True)
 
-    st.plotly_chart(trend, use_container_width=True)
-
-    st.caption(
-        "Points, rebounds, and assists are shown on the same chart "
-        "using different statistical scales."
-    )
-
+    st.markdown('<div class="section-title">EAGLES HILL TARGET TRACKER</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-title">BEYOND THE NUMBERS</div>',
-        unsafe_allow_html=True
+        """
+        <div class="section-subtitle">
+            These are proposed Eagles Hill reference benchmarks, not official
+            University of Michigan or coaching-staff goals. Progress is shown
+            as a percentage of each benchmark so different units can be compared
+            without putting points, rebounds, assists, and minutes on one raw scale.
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.markdown(f"""
-    <div class="info-card">
-        <div class="info-heading">THE STORY BEHIND THE STATISTICS</div>
-        Scoring is a major part of Trey's statistical profile.
-        He averages {points} points per game.
-        <br><br>
-        Beyond scoring, he contributes {rebounds} rebounds and
-        {assists} assists per game.
-        <br><br>
-        His {minutes} minutes per game provide additional context
-        about his role and playing time.
-        <br><br>
-        His shooting profile includes {shooting['Field Goal Percentage']}%
-        from the field, {shooting['Three-Point Percentage']}% from three,
-        and {shooting['Free Throw Percentage']}% from the free-throw line.
-    </div>
-    """, unsafe_allow_html=True)
+    actuals = {
+        "Points": points,
+        "Rebounds": rebounds,
+        "Assists": assists,
+        "Minutes": minutes,
+    }
 
-    st.markdown("""
-    <div class="info-card">
-        <div class="info-heading">THE EAGLES HILL TAKEAWAY</div>
-        Understanding basketball means looking beyond one statistic.
-        By combining scoring, rebounding, assists, shooting percentages,
-        and playing time, we can communicate a more complete picture
-        of a player's performance.
-    </div>
-    """, unsafe_allow_html=True)
+    target_rows = []
+    for category, actual in actuals.items():
+        target = targets[category]
+        progress = (actual / target * 100) if target else 0
+        target_rows.append(
+            {
+                "Category": category,
+                "Actual": actual,
+                "Benchmark": target,
+                "Benchmark reached": progress,
+            }
+        )
 
+    target_df = pd.DataFrame(target_rows)
+    target_fig = go.Figure()
+    target_fig.add_trace(
+        go.Bar(
+            name="Benchmark reached",
+            x=target_df["Category"],
+            y=target_df["Benchmark reached"],
+            marker_color="#38BDF8",
+            text=[f"{v:.0f}%" for v in target_df["Benchmark reached"]],
+            textposition="outside",
+            textfont=dict(color="white"),
+        )
+    )
+    target_fig.add_hline(
+        y=100,
+        line_dash="dash",
+        line_color="#FFCB05",
+        annotation_text="100% of benchmark",
+        annotation_font_color="#FFCB05",
+    )
+    target_fig.update_layout(
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(8,20,36,0.8)",
+        font=dict(color="white"),
+        height=360,
+        yaxis=dict(
+            title="Percent of proposed benchmark",
+            range=[0, max(125, float(target_df["Benchmark reached"].max()) + 20)],
+            gridcolor="rgba(0,217,255,0.16)",
+            ticksuffix="%",
+        ),
+        xaxis=dict(title="Performance category"),
+        showlegend=False,
+        margin=dict(t=45, b=45, l=35, r=20),
+    )
+    st.plotly_chart(target_fig, use_container_width=True)
+
+    st.dataframe(
+        target_df.rename(
+            columns={
+                "Actual": "Current average",
+                "Benchmark": "Proposed benchmark",
+                "Benchmark reached": "Benchmark reached (%)",
+            }
+        ).style.format(
+            {
+                "Current average": "{:.1f}",
+                "Proposed benchmark": "{:.1f}",
+                "Benchmark reached (%)": "{:.1f}%",
+            }
+        ),
+        use_container_width=True,
+        hide_index=True,
+    )
+
+    st.markdown('<div class="section-title">INTERACTIVE STAT EXPLORER</div>', unsafe_allow_html=True)
+    all_stats = {**stats, **shooting}
+    selected = st.selectbox("Choose a statistic to explore:", list(all_stats.keys()))
+    selected_value = all_stats[selected]
+    selected_display = (
+        f"{selected_value:.1f}%"
+        if "Percentage" in selected
+        else f"{selected_value:.1f}"
+    )
+    st.markdown(
+        f"""
+        <div class="stat-card">
+            <div class="stat-label">SELECTED PERFORMANCE METRIC</div>
+            <div class="stat-number">{selected_display}</div>
+            <div class="stat-note">{html.escape(selected.upper())}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown('<div class="section-title">AUTOMATED PERFORMANCE INSIGHTS</div>', unsafe_allow_html=True)
+    insights = [
+        ("SCORING", f"Trey is averaging {points:.1f} points per game."),
+        ("REBOUNDING", f"Trey is averaging {rebounds:.1f} rebounds per game."),
+        ("PLAYMAKING", f"Trey is averaging {assists:.1f} assists per game."),
+        (
+            "SHOOTING",
+            f"Trey is shooting {shooting['Three-Point Percentage']:.1f}% "
+            "from three-point range.",
+        ),
+        ("PLAYING TIME", f"Trey is averaging {minutes:.1f} minutes per game."),
+    ]
+    for heading, message in insights:
+        st.markdown(
+            f"""
+            <div class="info-card">
+                <div class="info-heading">{heading} INSIGHT</div>
+                {message}
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown('<div class="section-title">BEYOND THE NUMBERS</div>', unsafe_allow_html=True)
+    st.markdown(
+        f"""
+        <div class="info-card">
+            <div class="info-heading">THE STORY BEHIND THE STATISTICS</div>
+            Trey is averaging {points:.1f} points, {rebounds:.1f} rebounds,
+            and {assists:.1f} assists per game while playing {minutes:.1f}
+            minutes per game.
+            <br><br>
+            His shooting profile adds another layer of context:
+            {shooting['Field Goal Percentage']:.1f}% from the field,
+            {shooting['Three-Point Percentage']:.1f}% from three-point range,
+            and {shooting['Free Throw Percentage']:.1f}% from the free-throw line.
+            <br><br>
+            Looking at several measures together gives audiences a broader
+            statistical snapshot than any single number can provide.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div class="info-card">
+            <div class="info-heading">THE EAGLES HILL TAKEAWAY</div>
+            Basketball analytics is about more than displaying statistics.
+            It is about adding context, asking useful questions, and
+            communicating what the numbers can—and cannot—tell us.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 # --------------------------------------------------
 # BROADCASTER'S CORNER
 # --------------------------------------------------
-
 with broadcast_tab:
-
+    st.markdown('<div class="eyebrow">SPORTS STORYTELLING</div>', unsafe_allow_html=True)
+    st.title("Broadcaster's Corner")
     st.markdown(
-        '<div class="section-title">BROADCASTER\'S CORNER</div>',
-        unsafe_allow_html=True
+        """
+        <div class="broadcast-card">
+            <div class="info-heading">TURN NUMBERS INTO A STORY</div>
+            Sports broadcasting connects statistics with the audience.
+            Generate a structured player spotlight using the saved season
+            snapshot and featured game recap.
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.markdown("""
-    <div class="broadcast-card">
-        <div class="info-heading">TURN NUMBERS INTO A STORY</div>
-        Sports broadcasting connects statistics with the audience.
-        Use this feature to turn a player's statistical profile
-        into a clear and informative basketball presentation.
-    </div>
-    """, unsafe_allow_html=True)
-
-    if st.button("🎙️ GENERATE BROADCASTING SCRIPT"):
-
+    if st.button("🎙️ GENERATE BROADCASTING SCRIPT", use_container_width=True):
         script = f"""PLAYER SPOTLIGHT: {PLAYER}
 
 2026–27 SEASON SNAPSHOT — THROUGH {UPDATED}
-Through {GAMES} games this season, Trey is averaging
-{points} points, {rebounds} rebounds, and {assists} assists per game.
 
-He is also averaging {minutes} minutes per game.
+Through {GAMES} games this season, Trey is averaging:
+• {points:.1f} points per game
+• {rebounds:.1f} rebounds per game
+• {assists:.1f} assists per game
+• {minutes:.1f} minutes per game
 
-SHOOTING PERFORMANCE:
-Trey is shooting {shooting['Field Goal Percentage']}% from the field,
-including {shooting['Three-Point Percentage']}% from three-point range.
-At the free-throw line, he is shooting {shooting['Free Throw Percentage']}%.
+SHOOTING PERFORMANCE
 
-LATEST PERFORMANCE: NORTHWESTERN — DECEMBER 12
+Trey is shooting {shooting['Field Goal Percentage']:.1f}% from the field,
+including {shooting['Three-Point Percentage']:.1f}% from three-point range.
+At the free-throw line, he is shooting {shooting['Free Throw Percentage']:.1f}%.
+
+FEATURED PERFORMANCE: NORTHWESTERN — DECEMBER 12
 
 Michigan defeated Northwestern 90–74.
 Trey scored 20 points and grabbed a career-best 9 rebounds
 in 32 minutes. He shot 6-for-15 from the field,
-2-for-7 from three-point range, and a perfect 6-for-6
+2-for-7 from three-point range, and 6-for-6
 from the free-throw line.
 
-THE STORY BEHIND THE NUMBERS:
+THE STORY BEHIND THE NUMBERS
 
 Trey's season averages show his scoring and his contributions
-beyond scoring. His performance against Northwestern is a strong
-example: he paired 20 points with a career-best 9 rebounds.
+beyond scoring. His performance against Northwestern is one
+example: he paired 20 points with 9 rebounds.
 
-THE EAGLES HILL TAKEAWAY:
+THE EAGLES HILL TAKEAWAY
 
 Basketball analytics is about more than displaying statistics.
 It is about identifying meaningful performances, understanding
@@ -919,100 +858,87 @@ ANALYZE. UNDERSTAND. TEACH. COMMUNICATE.
 This is Eagles Hill Sports Analytics and Broadcasting.
 TURNING BASKETBALL DATA INTO STORIES."""
 
-        st.markdown("""
-        <div class="broadcast-script">
-            <b style="color:#FFCB05;">YOUR BROADCASTING SCRIPT IS READY!</b>
-        </div>
-        """, unsafe_allow_html=True)
+        st.session_state["eagles_hill_broadcast_script"] = script
 
-        st.markdown("### Your script — ready to read or copy:")
-
-        safe_script = html.escape(script)
-        st.markdown(f"""
-        <div class="broadcast-script">{safe_script}</div>
-        """, unsafe_allow_html=True)
-
-        st.download_button(
-            "⬇️ DOWNLOAD BROADCASTING SCRIPT",
-            data=script,
-            file_name="trey_mckenney_broadcasting_script.txt",
-            mime="text/plain"
-        )
+    if "eagles_hill_broadcast_script" in st.session_state:
+        st.markdown('<div class="section-title">YOUR BROADCASTING SCRIPT</div>', unsafe_allow_html=True)
+        st.code(st.session_state["eagles_hill_broadcast_script"], language=None)
+        st.caption("Use the copy control on the script to copy it for your presentation.")
 
 # --------------------------------------------------
-# DATA AND SOURCES
+# DATA & SOURCES
 # --------------------------------------------------
-
 with data_tab:
-
+    st.markdown('<div class="eyebrow">TRANSPARENCY & METHODOLOGY</div>', unsafe_allow_html=True)
+    st.title("Data & Sources")
     st.markdown(
-        '<div class="section-title">STATISTICS & DATA SOURCES</div>',
-        unsafe_allow_html=True
+        f"""
+        <div class="info-card">
+            <div class="info-heading">DATA PROVIDER</div>
+            University of Michigan Athletics — Men's Basketball
+            <br><br>
+            <b class="highlight">Season:</b> {SEASON}<br>
+            <b class="highlight">Games represented:</b> {GAMES}<br>
+            <b class="highlight">Statistics through:</b> {UPDATED}
+            <br><br>
+            The figures displayed on this prototype are a saved statistical
+            snapshot entered into the application. They are not a live data feed
+            and may change as the season continues. Please verify the figures
+            against the official source before relying on or republishing them.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.link_button("VIEW OFFICIAL MICHIGAN ATHLETICS STATISTICS", OFFICIAL_STATS_URL)
+
+    st.markdown('<div class="section-title">HOW THIS PROJECT WORKS</div>', unsafe_allow_html=True)
+    st.markdown(
+        """
+        <div class="info-card">
+            <div class="info-heading">THE ANALYTICS PROCESS</div>
+            <b class="highlight">1. COLLECT</b> — Gather basketball statistics.<br>
+            <b class="highlight">2. ANALYZE</b> — Examine performance data using Python.<br>
+            <b class="highlight">3. VISUALIZE</b> — Build charts and interactive graphics.<br>
+            <b class="highlight">4. INTERPRET</b> — Explain what the numbers mean.<br>
+            <b class="highlight">5. COMMUNICATE</b> — Turn insights into stories.
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.markdown(f"""
-    <div class="info-card">
-        <div class="info-heading">DATA PROVIDER</div>
-        University of Michigan Athletics — Men's Basketball.
-        <br><br>
-        <b class="highlight">Season:</b> {SEASON}<br>
-        <b class="highlight">Games represented:</b> {GAMES}<br>
-        <b class="highlight">Statistics through:</b> {UPDATED}
-        <br><br>
-        These figures are the prototype's saved statistical snapshot.
-        Averages may change as the season continues.
-    </div>
-    """, unsafe_allow_html=True)
-
+    st.markdown('<div class="section-title">IMPORTANT CONTEXT</div>', unsafe_allow_html=True)
     st.markdown(
-        "[VIEW OFFICIAL MICHIGAN ATHLETICS STATISTICS]"
-        "(https://mgoblue.com/sports/mens-basketball/stats/2026-27)"
+        """
+        <div class="info-card">
+            Eagles Hill is an independent sports analytics and broadcasting
+            project. Player statistics and game details are presented for
+            educational and storytelling purposes. Proposed target benchmarks
+            are illustrative and are not official team objectives.
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
-
-    st.markdown(
-        '<div class="section-title">HOW THIS PROJECT WORKS</div>',
-        unsafe_allow_html=True
-    )
-
-    st.markdown("""
-    <div class="info-card">
-        <div class="info-heading">THE ANALYTICS PROCESS</div>
-        <b class="highlight">1. COLLECT</b> — Gather basketball statistics.<br>
-        <b class="highlight">2. ANALYZE</b> — Examine performance data using Python.<br>
-        <b class="highlight">3. VISUALIZE</b> — Build charts and interactive graphics.<br>
-        <b class="highlight">4. INTERPRET</b> — Explain what the numbers mean.<br>
-        <b class="highlight">5. COMMUNICATE</b> — Turn insights into stories.
-    </div>
-    """, unsafe_allow_html=True)
 
 # --------------------------------------------------
 # FOOTER
 # --------------------------------------------------
-
 st.markdown("---")
-
-st.markdown("""
-<div class="footer">
-    🏀 EAGLES HILL SPORTS ANALYTICS & BROADCASTING<br><br>
-    ANALYZE. UNDERSTAND. TEACH. COMMUNICATE.<br><br>
-    TURNING BASKETBALL DATA INTO STORIES
-    <br><br>
-    <a href="https://www.youtube.com/@Eagles_Hill"
-       target="_blank"
-       style="
-       display:inline-block;
-       background:linear-gradient(90deg,#FF0000,#CC0000);
-       color:white !important;
-       padding:12px 25px;
-       border-radius:8px;
-       text-decoration:none;
-       font-weight:900;
-       ">
-       ▶ SUBSCRIBE ON YOUTUBE
-    </a>
-    <br><br>
-    <a href="https://eagleshillsports.com">
-       EAGLESHILLSPORTS.COM
-    </a>
-</div>
-""", unsafe_allow_html=True)
+st.markdown(
+    f"""
+    <div class="footer">
+        <b style="color:#FFCB05;">🏀 EAGLES HILL SPORTS ANALYTICS &amp; BROADCASTING</b><br>
+        ANALYZE. UNDERSTAND. TEACH. COMMUNICATE.<br>
+        TURNING BASKETBALL DATA INTO STORIES<br><br>
+        <a href="{YOUTUBE_URL}" target="_blank"
+           style="display:inline-block; background:#D71920; color:white !important;
+                  padding:11px 22px; border-radius:8px; text-decoration:none;
+                  font-weight:900;">
+            ▶ VISIT EAGLES HILL ON YOUTUBE
+        </a>
+        <br><br>
+        <a href="{WEBSITE_URL}" target="_blank">EAGLESHILLSPORTS.COM</a><br>
+        <span style="color:#7892AA;">© 2026 Eagles Hill Sports Analytics &amp; Broadcasting</span>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
