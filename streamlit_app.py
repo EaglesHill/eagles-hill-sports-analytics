@@ -711,7 +711,56 @@ with analytics_tab:
         "Assists": [2, 1, 4, 5, 3, 3, 0, 5, 3, 2, 0, 2]
     })
 
-    st.dataframe(game_log, use_container_width=True, hide_index=True)
+   
+    futuristic_table = (
+        game_log.style
+        .set_table_styles([
+            {
+                "selector": "th",
+                "props": [
+                    ("background-color", "#102A43"),
+                    ("color", "#FFCB05"),
+                    ("font-weight", "bold"),
+                    ("text-transform", "uppercase"),
+                    ("border-bottom", "2px solid #00D9FF"),
+                    ("padding", "14px"),
+                    ("text-align", "center")
+                ]
+            },
+            {
+                "selector": "td",
+                "props": [
+                    ("background-color", "#091827"),
+                    ("color", "#EAF6FF"),
+                    ("border", "1px solid #164B68"),
+                    ("padding", "12px"),
+                    ("text-align", "center")
+                ]
+            },
+            {
+                "selector": "tbody tr:hover td",
+                "props": [
+                    ("background-color", "#173B58"),
+                    ("color", "#FFCB05")
+                ]
+            },
+            {
+                "selector": "table",
+                "props": [
+                    ("border-collapse", "collapse"),
+                    ("width", "100%"),
+                    ("border", "1px solid #00D9FF")
+                ]
+            }
+        ])
+    )
+
+    st.dataframe(
+        futuristic_table,
+        use_container_width=True,
+        hide_index=True
+    )
+
 
     st.markdown(
         '<div class="section-title">GAME-BY-GAME PERFORMANCE TRENDS</div>',
