@@ -698,6 +698,66 @@ with analytics_tab:
         </div>
         """, unsafe_allow_html=True)
 
+  
+    st.markdown(
+        '<div class="section-title">GAME-BY-GAME PERFORMANCE</div>',
+        unsafe_allow_html=True
+    )
+
+    game_log = pd.DataFrame({
+        "Game": [f"Game {i}" for i in range(1, 13)],
+        "Points": [17, 22, 15, 14, 22, 10, 16, 18, 8, 17, 30, 20],
+        "Rebounds": [4, 3, 5, 5, 6, 2, 3, 2, 2, 1, 6, 9],
+        "Assists": [2, 1, 4, 5, 3, 3, 0, 5, 3, 2, 0, 2]
+    })
+
+    st.dataframe(game_log, use_container_width=True, hide_index=True)
+
+    st.markdown(
+        '<div class="section-title">GAME-BY-GAME PERFORMANCE TRENDS</div>',
+        unsafe_allow_html=True
+    )
+
+    trend = go.Figure()
+
+    trend.add_trace(go.Scatter(
+        x=game_log["Game"], y=game_log["Points"],
+        mode="lines+markers", name="Points",
+        line=dict(color="#FFCB05", width=3)
+    ))
+
+    trend.add_trace(go.Scatter(
+        x=game_log["Game"], y=game_log["Rebounds"],
+        mode="lines+markers", name="Rebounds",
+        line=dict(color="#00D9FF", width=3)
+    ))
+
+    trend.add_trace(go.Scatter(
+        x=game_log["Game"], y=game_log["Assists"],
+        mode="lines+markers", name="Assists",
+        line=dict(color="#7C83FD", width=3)
+    ))
+
+    trend.update_layout(
+        title={"text": "12-GAME PERFORMANCE TRENDS",
+               "font": {"color": "#00D9FF", "size": 20}},
+        xaxis=dict(title="Game", color="white"),
+        yaxis=dict(title="Statistical Total", color="white",
+                   gridcolor="rgba(255,255,255,0.12)"),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(8,20,36,0.8)",
+        font=dict(color="white"),
+        height=420,
+        legend=dict(font=dict(color="white"))
+    )
+
+    st.plotly_chart(trend, use_container_width=True)
+
+    st.caption(
+        "Points, rebounds, and assists are shown on the same chart "
+        "using different statistical scales."
+    )
+
     st.markdown(
         '<div class="section-title">BEYOND THE NUMBERS</div>',
         unsafe_allow_html=True
@@ -730,6 +790,7 @@ with analytics_tab:
         of a player's performance.
     </div>
     """, unsafe_allow_html=True)
+
 
 # --------------------------------------------------
 # BROADCASTER'S CORNER
