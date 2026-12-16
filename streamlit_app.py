@@ -258,10 +258,10 @@ a {
 # BRAND HEADER AND LOGO
 # --------------------------------------------------
 
-logo_col, title_col = st.columns([1, 4], vertical_alignment="center")
+logo_col, title_col = st.columns([1.5, 4], vertical_alignment="center")
 
 with logo_col:
-    st.image("Eagles Hill Sports Logo.png", width=125)
+    st.image("Eagles Hill Sports Logo.png", width=200)
 
 with title_col:
     st.markdown("""
