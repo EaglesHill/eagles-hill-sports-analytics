@@ -712,54 +712,52 @@ with analytics_tab:
     })
 
    
-    futuristic_table = (
-        game_log.style
-        .set_table_styles([
-            {
-                "selector": "th",
-                "props": [
-                    ("background-color", "#102A43"),
-                    ("color", "#FFCB05"),
-                    ("font-weight", "bold"),
-                    ("text-transform", "uppercase"),
-                    ("border-bottom", "2px solid #00D9FF"),
-                    ("padding", "14px"),
-                    ("text-align", "center")
-                ]
-            },
-            {
-                "selector": "td",
-                "props": [
-                    ("background-color", "#091827"),
-                    ("color", "#EAF6FF"),
-                    ("border", "1px solid #164B68"),
-                    ("padding", "12px"),
-                    ("text-align", "center")
-                ]
-            },
-            {
-                "selector": "tbody tr:hover td",
-                "props": [
-                    ("background-color", "#173B58"),
-                    ("color", "#FFCB05")
-                ]
-            },
-            {
-                "selector": "table",
-                "props": [
-                    ("border-collapse", "collapse"),
-                    ("width", "100%"),
-                    ("border", "1px solid #00D9FF")
-                ]
-            }
-        ])
+   
+    futuristic_html = game_log.to_html(
+        index=False,
+        classes="futuristic-table",
+        border=0
     )
 
-    st.dataframe(
-        futuristic_table,
-        use_container_width=True,
-        hide_index=True
+    st.markdown(
+        """
+        <style>
+        .futuristic-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #091827;
+            color: #EAF6FF;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .futuristic-table th {
+            background-color: #102A43;
+            color: #FFCB05;
+            padding: 15px;
+            border-bottom: 2px solid #00D9FF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .futuristic-table td {
+            background-color: #091827;
+            color: #EAF6FF;
+            padding: 13px;
+            border: 1px solid #164B68;
+        }
+
+        .futuristic-table tbody tr:hover td {
+            background-color: #173B58;
+            color: #FFCB05;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True
     )
+
+    st.markdown(futuristic_html, unsafe_allow_html=True)
+
 
 
     st.markdown(
