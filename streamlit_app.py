@@ -254,31 +254,35 @@ a {
 """, unsafe_allow_html=True)
 
 # --------------------------------------------------
+# 
 # BRAND HEADER AND LOGO
 # --------------------------------------------------
 
+logo_col, title_col = st.columns([1, 4], vertical_alignment="center")
+
+with logo_col:
+    st.image("Eagles Hill Sports Logo.png", width=125)
+
+with title_col:
+    st.markdown("""
+    <div class="brand-name">EAGLES HILL</div>
+    <div class="brand-subtitle">
+        SPORTS ANALYTICS &amp; BROADCASTING
+    </div>
+    """, unsafe_allow_html=True)
+
 st.markdown("""
-<div class="brand-header">
-    <div class="brand-row">
-        <div class="brand-logo">
-            <div class="logo-ball">🏀</div>
-            <div class="logo-letters">EH</div>
-        </div>
-        <div>
-            <div class="brand-name">EAGLES HILL</div>
-            <div class="brand-subtitle">
-                SPORTS ANALYTICS & BROADCASTING
-            </div>
-        </div>
-    </div>
-    <div class="brand-tagline">
-        TURNING BASKETBALL DATA INTO STORIES
-    </div>
-    <div class="brand-motto">
-        ANALYZE. &nbsp; UNDERSTAND. &nbsp; TEACH. &nbsp; COMMUNICATE.
-    </div>
+<div class="brand-tagline">
+    TURNING BASKETBALL DATA INTO STORIES
+</div>
+<div class="brand-motto">
+    ANALYZE. &nbsp; UNDERSTAND. &nbsp; TEACH. &nbsp; COMMUNICATE.
 </div>
 """, unsafe_allow_html=True)
+
+# --------------------------------------------------
+# MAIN NAVIGATION
+# --------------------------------------------------
 
 # --------------------------------------------------
 # MAIN NAVIGATION
