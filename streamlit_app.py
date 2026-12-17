@@ -704,20 +704,38 @@ with analytics_tab:
     )
     st.plotly_chart(target_fig, use_container_width=True)
 
+    
+    target_display = target_df.rename(
+        columns={
+            "Actual": "Current average",
+            "Benchmark": "Proposed benchmark",
+            "Benchmark reached": "Benchmark reached (%)",
+        }
+    ).style.format(
+        {
+            "Current average": "{:.1f}",
+            "Proposed benchmark": "{:.1f}",
+            "Benchmark reached (%)": "{:.1f}%",
+        }
+    ).set_properties(
+        **{
+            "background-color": "#081424",
+            "color": "white",
+            "border-color": "#1E3A5F",
+        }
+    ).set_table_styles([
+        {
+            "selector": "th",
+            "props": [
+                ("background-color", "#10243B"),
+                ("color", "#38BDF8"),
+                ("font-weight": "bold"),
+            ],
+        }
+    ])
+
     st.dataframe(
-        target_df.rename(
-            columns={
-                "Actual": "Current average",
-                "Benchmark": "Proposed benchmark",
-                "Benchmark reached": "Benchmark reached (%)",
-            }
-        ).style.format(
-            {
-                "Current average": "{:.1f}",
-                "Proposed benchmark": "{:.1f}",
-                "Benchmark reached (%)": "{:.1f}%",
-            }
-        ),
+        target_display,
         use_container_width=True,
         hide_index=True,
     )
