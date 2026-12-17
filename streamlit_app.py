@@ -707,6 +707,7 @@ with analytics_tab:
     )
     st.plotly_chart(target_fig, use_container_width=True)
 
+    
     st.dataframe(
         target_df.rename(
             columns={
@@ -720,10 +721,29 @@ with analytics_tab:
                 "Proposed benchmark": "{:.1f}",
                 "Benchmark reached (%)": "{:.1f}%",
             }
+        ).set_properties(
+            **{
+                "background-color": "#091827",
+                "color": "#EAF6FF",
+                "border-color": "#164B68",
+            }
+        ).set_table_styles(
+            [
+                {
+                    "selector": "th",
+                    "props": [
+                        ("background-color", "#102A43"),
+                        ("color", "#FFCB05"),
+                        ("border-color", "#38BDF8"),
+                    ],
+                }
+            ]
         ),
         use_container_width=True,
         hide_index=True,
     )
+
+
 
     st.markdown('<div class="section-title">INTERACTIVE STAT EXPLORER</div>', unsafe_allow_html=True)
     all_stats = {**stats, **shooting}
