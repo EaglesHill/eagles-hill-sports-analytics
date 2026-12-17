@@ -879,13 +879,7 @@ TURNING BASKETBALL DATA INTO STORIES."""
         st.session_state["eagles_hill_broadcast_script"] = script
 
     
-    if "eagles_hill_broadcast_script" in st.session_state:
-        st.markdown(
-            '<div class="section-title">YOUR BROADCASTING SCRIPT</div>',
-            unsafe_allow_html=True,
-        )
-        st.markdown(
-            """
+   
             <style>
             .broadcast-script {
                 background: #081424;
@@ -896,22 +890,12 @@ TURNING BASKETBALL DATA INTO STORIES."""
                 padding: 22px;
                 white-space: pre-wrap;
                 overflow-wrap: break-word;
-                font-family: 'Courier New', monospace;
-                line-height: 1.7;
-                font-size: 14px;
+                font-family: Arial, Helvetica, sans-serif;
+                line-height: 1.8;
+                font-size: 16px;
+                letter-spacing: 0.2px;
             }
             </style>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.markdown(
-            '<div class="broadcast-script">'
-            + html.escape(st.session_state["eagles_hill_broadcast_script"])
-            + '</div>',
-            unsafe_allow_html=True,
-        )
-        st.caption("Your script is displayed in the Eagles Hill theme.")
-
 
 # --------------------------------------------------
 # DATA & SOURCES
