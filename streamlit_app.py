@@ -1,3 +1,4 @@
+
 import streamlit as st
 import plotly.graph_objects as go
 import pandas as pd
@@ -17,8 +18,6 @@ SEASON = "2026–27"
 GAMES = 12
 UPDATED = "December 12, 2026"
 
-# These are the saved figures supplied for this prototype.
-# Verify them against the official source before publishing updates.
 stats = {
     "Points Per Game": 17.4,
     "Rebounds Per Game": 4.0,
@@ -32,7 +31,6 @@ shooting = {
     "Free Throw Percentage": 83.3,
 }
 
-# Proposed Eagles Hill comparison benchmarks, not official team goals.
 targets = {
     "Points": 20.0,
     "Rebounds": 5.0,
@@ -268,6 +266,11 @@ st.markdown(
         padding: 22px;
         color: #F4F7FB;
         line-height: 1.85;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        letter-spacing: 0.2px;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
     }
 
     .footer {
@@ -312,7 +315,6 @@ st.markdown(
         background-color: var(--cyan);
     }
 
-    /* Keep Plotly labels readable on the dark background. */
     .js-plotly-plot .xtick text,
     .js-plotly-plot .ytick text,
     .js-plotly-plot .gtitle,
@@ -609,6 +611,7 @@ with analytics_tab:
         'of overall player value.</div>',
         unsafe_allow_html=True,
     )
+
     profile = go.Figure(
         go.Bar(
             x=["Points", "Rebounds", "Assists"],
@@ -704,38 +707,20 @@ with analytics_tab:
     )
     st.plotly_chart(target_fig, use_container_width=True)
 
-    
-    target_display = target_df.rename(
-        columns={
-            "Actual": "Current average",
-            "Benchmark": "Proposed benchmark",
-            "Benchmark reached": "Benchmark reached (%)",
-        }
-    ).style.format(
-        {
-            "Current average": "{:.1f}",
-            "Proposed benchmark": "{:.1f}",
-            "Benchmark reached (%)": "{:.1f}%",
-        }
-    ).set_properties(
-        **{
-            "background-color": "#081424",
-            "color": "white",
-            "border-color": "#1E3A5F",
-        }
-    ).set_table_styles([
-        {
-            "selector": "th",
-            "props": [
-                ("background-color", "#10243B"),
-                ("color", "#38BDF8"),
-                ("font-weight", "bold"),
-            ],
-        }
-    ])
-
     st.dataframe(
-        target_display,
+        target_df.rename(
+            columns={
+                "Actual": "Current average",
+                "Benchmark": "Proposed benchmark",
+                "Benchmark reached": "Benchmark reached (%)",
+            }
+        ).style.format(
+            {
+                "Current average": "{:.1f}",
+                "Proposed benchmark": "{:.1f}",
+                "Benchmark reached (%)": "{:.1f}%",
+            }
+        ),
         use_container_width=True,
         hide_index=True,
     )
@@ -772,6 +757,7 @@ with analytics_tab:
         ),
         ("PLAYING TIME", f"Trey is averaging {minutes:.1f} minutes per game."),
     ]
+
     for heading, message in insights:
         st.markdown(
             f"""
@@ -803,6 +789,7 @@ with analytics_tab:
         """,
         unsafe_allow_html=True,
     )
+
     st.markdown(
         """
         <div class="info-card">
@@ -878,24 +865,22 @@ TURNING BASKETBALL DATA INTO STORIES."""
 
         st.session_state["eagles_hill_broadcast_script"] = script
 
-    
-   
-            <style>
-            .broadcast-script {
-                background: #081424;
-                color: #FFFFFF;
-                border: 1px solid #38BDF8;
-                border-left: 5px solid #FFCB05;
-                border-radius: 12px;
-                padding: 22px;
-                white-space: pre-wrap;
-                overflow-wrap: break-word;
-                font-family: Arial, Helvetica, sans-serif;
-                line-height: 1.8;
-                font-size: 16px;
-                letter-spacing: 0.2px;
-            }
-            </style>
+    if "eagles_hill_broadcast_script" in st.session_state:
+        st.markdown(
+            '<div class="section-title">YOUR BROADCASTING SCRIPT</div>',
+            unsafe_allow_html=True,
+        )
+
+        st.markdown(
+            '<div class="broadcast-script">'
+            + html.escape(
+                st.session_state["eagles_hill_broadcast_script"]
+            )
+            + '</div>',
+            unsafe_allow_html=True,
+        )
+
+        st.caption("Your script is displayed in the Eagles Hill theme.")
 
 # --------------------------------------------------
 # DATA & SOURCES
@@ -974,3 +959,4 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
