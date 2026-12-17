@@ -729,7 +729,7 @@ with analytics_tab:
             "props": [
                 ("background-color", "#10243B"),
                 ("color", "#38BDF8"),
-                ("font-weight": "bold"),
+                ("font-weight", "bold"),
             ],
         }
     ])
