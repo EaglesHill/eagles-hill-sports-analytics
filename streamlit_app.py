@@ -325,6 +325,19 @@ st.markdown(
         color: #FFFFFF !important;
     }
 
+      
+
+  
+        /* Mobile logo adjustment */
+    div[data-testid="stImage"] {
+        overflow: visible !important;
+    }
+
+    div[data-testid="stImage"] img {
+        width: 100% !important;
+        height: auto !important;
+        object-fit: contain !important;
+    }
     @media (max-width: 700px) {
         .block-container {
             padding-left: 1rem;
