@@ -359,7 +359,7 @@ st.markdown(
 # --------------------------------------------------
 # HEADER
 # --------------------------------------------------
-logo_col, title_col = st.columns([1, 4], vertical_alignment="center")
+logo_col, title_col = st.columns([1, 4], vertical_alignment="center", gap="small")
 
 with logo_col:
     try:
