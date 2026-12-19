@@ -326,6 +326,7 @@ st.markdown(
         color: #FFFFFF !important;
     }
 
+    
     @media (max-width: 700px) {
         .block-container {
             padding-left: 1rem;
@@ -335,10 +336,27 @@ st.markdown(
 
         .brand-header {
             padding: 20px;
+            text-align: center;
         }
 
         .brand-subtitle {
             letter-spacing: 1.2px;
+        }
+
+        div[data-testid="stImage"] {
+            width: 100% !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            overflow: visible !important;
+            padding-top: 15px !important;
+        }
+
+        div[data-testid="stImage"] img {
+            width: 100% !important;
+            max-width: 175px !important;
+            height: auto !important;
+            object-fit: contain !important;
         }
     }
     </style>
@@ -347,13 +365,39 @@ st.markdown(
 )
 
 # --------------------------------------------------
+
+# --------------------------------------------------
 # HEADER
 # --------------------------------------------------
-logo_col, title_col = st.columns([1, 4], vertical_alignment="center", gap="small")
+logo_col, title_col = st.columns(
+    [1, 4],
+    vertical_alignment="center",
+    gap="small",
+)
 
 with logo_col:
     try:
-        st.image("Eagles Hill Sports Logo.png", width=175)
+        st.markdown(
+            """
+            <div style="
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 12px 4px 12px 4px;
+                overflow: visible;
+            ">
+            """,
+            unsafe_allow_html=True,
+        )
+
+        st.image(
+            "Eagles Hill Sports Logo.png",
+            width=175,
+        )
+
+        st.markdown("</div>", unsafe_allow_html=True)
+
     except Exception:
         st.markdown(
             '<div class="stat-card"><div class="stat-number">EH</div>'
@@ -386,6 +430,7 @@ home_tab, about_tab, analytics_tab, broadcast_tab, data_tab = st.tabs(
         "📡 DATA & SOURCES",
     ]
 )
+
 
 
 # --------------------------------------------------
