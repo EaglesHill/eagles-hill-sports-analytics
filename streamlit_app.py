@@ -293,6 +293,7 @@ st.markdown(
         border-bottom-color: var(--cyan) !important;
     }
 
+   
     .stButton > button {
         background: linear-gradient(135deg, #FFCB05, #F5A623) !important;
         color: #07111F !important;
@@ -325,28 +326,17 @@ st.markdown(
         color: #FFFFFF !important;
     }
 
-      
-
-  
-        /* Mobile logo adjustment */
-    div[data-testid="stImage"] {
-        overflow: visible !important;
-    }
-
-    div[data-testid="stImage"] img {
-        width: 100% !important;
-        height: auto !important;
-        object-fit: contain !important;
-    }
     @media (max-width: 700px) {
         .block-container {
             padding-left: 1rem;
             padding-right: 1rem;
             padding-top: 1.2rem;
         }
+
         .brand-header {
             padding: 20px;
         }
+
         .brand-subtitle {
             letter-spacing: 1.2px;
         }
@@ -396,6 +386,7 @@ home_tab, about_tab, analytics_tab, broadcast_tab, data_tab = st.tabs(
         "📡 DATA & SOURCES",
     ]
 )
+
 
 # --------------------------------------------------
 # HOME
